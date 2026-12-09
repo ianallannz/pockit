@@ -80,14 +80,18 @@ a:is(:hover,:focus-visible) .roll::after,button:is(:hover,:focus-visible) .roll:
 
 /* ── 1. the screen ── */
 .stage{height:560svh;position:relative}
-.stage__pin{position:sticky;top:var(--nav);height:calc(100svh - var(--nav));overflow:hidden}
+/* The pin is sized to the LARGE viewport (browser toolbars hidden) so no bare strip appears below it when a mobile
+   toolbar slides away. The things that must stay on screen (phone, scroll cue, side note) are placed against the
+   SMALL viewport (toolbars showing), so nothing is ever hidden behind the toolbar. */
+.stage{--vis:calc(100svh - var(--nav))}
+.stage__pin{position:sticky;top:var(--nav);height:calc(100svh - var(--nav));height:calc(100lvh - var(--nav));overflow:hidden}
 .shape{position:absolute;z-index:0;pointer-events:none}
 .shape--disc{width:46vmin;height:46vmin;right:7vw;top:-9vmin;border-radius:50%;background:var(--green)}
 .shape--bar{left:-8vw;bottom:17%;width:50vw;height:16px;background:var(--ink);rotate:-21deg;transform-origin:0 100%}
 .shape--tri{left:24vw;top:3vh;width:12.65vmin;height:25.3vmin;background:var(--blue)}
 .shape--rule{left:12vw;top:0;width:2px;height:100%;background:var(--ink)}
-.vert{position:absolute;z-index:1;right:22px;top:50%;translate:0 -50%;writing-mode:vertical-rl;font:700 15px/1 var(--sans);letter-spacing:.01em;text-transform:lowercase;padding-right:12px;border-right:6px solid var(--ink)}
-.dev{--sh:712px;position:absolute;z-index:2;left:50%;top:50%;width:360px;height:740px;margin:-370px 0 0 -180px}
+.vert{position:absolute;z-index:1;right:22px;top:calc(var(--vis) / 2);translate:0 -50%;writing-mode:vertical-rl;font:700 15px/1 var(--sans);letter-spacing:.01em;text-transform:lowercase;padding-right:12px;border-right:6px solid var(--ink)}
+.dev{--sh:712px;position:absolute;z-index:2;left:50%;top:calc(var(--vis) / 2);width:360px;height:740px;margin:-370px 0 0 -180px}
 .motion .dev{scale:2.2;rotate:-8deg}
 .dev::before,.dev::after{content:"";position:absolute;z-index:0;width:5px;background:#34302a;border-radius:3px}
 .dev::before{right:-4px;top:150px;height:76px}
@@ -139,7 +143,7 @@ a:is(:hover,:focus-visible) .roll::after,button:is(:hover,:focus-visible) .roll:
 .strip--b::after{width:150px}
 .strip--c{left:calc(50% + 300px);top:74%;rotate:-8deg}
 .strip--c::after{width:110px}
-.cue{position:absolute;z-index:5;left:50%;bottom:20px;translate:-50% 0;background:var(--ink);color:var(--paper);padding:11px 20px 12px 22px;font:600 17px/1 var(--sans);letter-spacing:-.005em;text-transform:lowercase;pointer-events:none}
+.cue{position:absolute;z-index:5;left:50%;top:calc(var(--vis) - 20px);translate:-50% -100%;background:var(--ink);color:var(--paper);padding:11px 20px 12px 22px;font:600 17px/1 var(--sans);letter-spacing:-.005em;text-transform:lowercase;pointer-events:none}
 .cue::after{content:"\2193";margin-left:10px;display:inline-block;animation:bob 1.1s var(--ease) infinite alternate}
 @keyframes bob{to{translate:0 4px}}
 
@@ -176,7 +180,9 @@ html:not(.motion) .panel--photo{min-height:560px}
 .piece:nth-child(2)::before{color:var(--red)}
 .piece:nth-child(3)::before{color:var(--green)}
 .piece__vis{position:relative;display:grid;place-items:center;padding:42px 6px 14px}
-.motion .piece__vis{cursor:grab;touch-action:pan-y}
+/* grab-and-shove only exists for mouse users; on touch the mockups must pass swipes through to the scrolling row */
+/* grab-and-shove only exists for mouse users; on touch the mockups must pass swipes through to the scrolling row */
+@media (hover:hover) and (pointer:fine){.motion .piece__vis{cursor:grab;touch-action:pan-y}}
 .pv{zoom:var(--k,1);display:block;width:max-content}
 .pv .hp-product-visual{margin:0}
 .piece__tx{display:grid;gap:10px;justify-items:start;max-width:34ch}
