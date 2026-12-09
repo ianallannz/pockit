@@ -1,0 +1,14 @@
+# Internal publishing tool: never committed, never deployed
+src/book-builder/
+src/images/books/
+src/_lib/book-*.js
+src/_lib/ean13.js
+src/_lib/html-to-markdown.js
+src/_lib/tex-to-markdown.js
+src/_lib/vendor/
+
+# Build output (the deploy workflow builds it fresh)
+_site/
+
+# Dependencies (installed with npm ci)
+node_modules/
