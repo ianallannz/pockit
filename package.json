@@ -17,6 +17,7 @@
     "@fontsource/commit-mono": "^5.2.5",
     "@mdgate/latex": "^0.6.25",
     "@supabase/supabase-js": "^2.112.4",
+    "gsap": "^3.15.1",
     "js-yaml": "^4.1.1",
     "katex": "^0.19.0",
     "luxon": "^3.7.2",

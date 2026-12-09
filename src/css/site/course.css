@@ -1,0 +1,135 @@
+/* Course: the product page. Same inks, paper and Jost as the rest, but quiet and orderly: Tschichold's functional page
+   (a hard axis, ruled tables, plain columns) with Bayer-style pictograms and one blue plate for the product.
+   Big gestures are kept to the hero plate and the closing band. Everything else is there to be read and used. */
+.cr-h2{font:700 clamp(34px,4.4vw,62px)/.95 var(--sans);letter-spacing:-.05em}
+.keep{text-transform:none}
+.cr-hero__note{font:500 15px/1.3 var(--sans);color:#5f5b52}
+
+/* 1. hero */
+.cr-hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);min-height:min(780px,calc(100svh - var(--nav)));border-bottom:2px solid var(--ink)}
+.cr-hero__txt{align-self:center;padding:clamp(40px,6vw,88px) clamp(24px,4vw,64px) clamp(40px,6vw,88px) max(var(--pad),calc((100vw - 1180px)/2 + var(--pad)))}
+.cr-hero__rule{position:relative;display:block;height:6px;max-width:340px;margin:44px 0 30px;background:var(--ink)}
+.cr-hero__rule i{position:absolute;left:0;bottom:6px;width:22px;height:44px;background:var(--brand-green)}
+.cr-h1{font:700 clamp(38px,4.4vw,68px)/.92 var(--sans);letter-spacing:-.055em}
+.cr-h1 span{display:block;width:max-content;max-width:100%}
+.cr-h1 span:nth-child(n+2){color:var(--blue)}
+.cr-h1 span:nth-child(2){margin-left:.4em}
+.cr-h1 span:nth-child(3){margin-left:.8em}
+.cr-hero__sub{max-width:44ch;margin-top:28px;font:400 clamp(18px,1.5vw,21px)/1.5 var(--sans)}
+.cr-hero__cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:30px}
+.cr-hero__plate{position:relative;overflow:hidden;display:grid;place-items:center;background:var(--fibre) 0 0/600px,var(--grain) 0 0/240px,var(--blue);clip-path:polygon(9% 0,100% 0,100% 100%,0 100%);min-height:480px}
+.cr-hero__plate .pv{filter:drop-shadow(14px 18px 0 rgba(22,20,15,.28))}
+.cr-hero__plate .hero-card-stack{margin:0}
+
+/* 2. why */
+.cr-why{padding-block:clamp(64px,9vw,130px) clamp(50px,7vw,100px)}
+.cr-why__head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.cr-why__head .cr-h2{grid-column:1/6;padding-top:22px;border-top:6px solid var(--ink);width:100%}
+.cr-why__lead{grid-column:6/13;font:500 clamp(20px,2vw,28px)/1.4 var(--sans);letter-spacing:-.01em}
+.cr-why__lead strong{font-weight:700}
+.cr-photos{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;margin-top:clamp(40px,6vw,80px);align-items:start}
+.cr-photos figure{position:relative;isolation:isolate}
+.cr-photos img{width:100%;height:100%;object-fit:cover;filter:contrast(1.04) saturate(.95)}
+.cr-photos figure::after{content:"";position:absolute;inset:0;background:var(--grain) 0 0/160px;opacity:.4;mix-blend-mode:multiply;pointer-events:none}
+.cr-photos__a{grid-column:1/8;grid-row:1;aspect-ratio:3/2}
+.cr-photos__a::before{content:"";position:absolute;z-index:-1;left:-18px;bottom:-18px;width:36%;height:60%;background:var(--blue)}
+.cr-photos__b{grid-column:8/13;grid-row:1;aspect-ratio:4/5;margin-top:clamp(30px,6vw,84px)}
+.cr-photos__b img{object-position:50% 70%}
+.cr-photos__cap{grid-column:2/8;grid-row:2;margin-top:clamp(36px,4vw,56px);padding-left:16px;border-left:6px solid var(--ink);font:500 17px/1.45 var(--sans);max-width:56ch}
+.cr-reasons{margin-top:clamp(56px,8vw,110px);border-top:4px solid var(--ink)}
+.cr-r{display:grid;grid-template-columns:minmax(80px,120px) minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,3vw,44px);align-items:start;padding-block:clamp(22px,3vw,36px);border-bottom:1px solid var(--ink)}
+.cr-r__g{width:100%;height:auto}
+.cr-r h3{font:700 clamp(24px,2.5vw,36px)/1 var(--sans);letter-spacing:-.04em}
+.cr-r p{font:400 17px/1.55 var(--sans);max-width:46ch;padding-top:.3em}
+
+/* 3. what */
+.cr-what{background:var(--fibre) 0 0/600px,var(--grain) 0 0/240px,var(--paper2);border-block:2px solid var(--ink);padding-block:clamp(60px,8vw,110px)}
+.cr-step__n{display:grid;place-items:center;flex:none;width:46px;height:46px;background:var(--ink);color:var(--cream);font:800 26px/1 var(--sans)}
+.cr-step__n--b{background:var(--blue)}
+
+/* the lab: step 1 builds a card from blocks, step 2 prints, cuts and slots it into the folder. Same A4 sheet as the homepage. */
+.lab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,60px);align-items:start;margin-top:clamp(30px,4vw,56px)}
+.lab__steps{display:grid;gap:22px}
+.lab-step{padding:clamp(18px,2vw,26px);background:var(--cream);border:2px solid var(--ink);transition:box-shadow .4s var(--ease),translate .4s var(--ease)}
+.lab-step.is-active{box-shadow:10px 10px 0 var(--blue);translate:-4px -4px}
+.lab-step h3{margin:0 0 12px}
+.lab-step__btn{display:flex;align-items:center;gap:14px;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;font:700 clamp(24px,2.4vw,34px)/1 var(--sans);letter-spacing:-.04em}
+.lab-step__btn span:nth-child(2){flex:1}
+.lab-step__btn svg{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:square;transition:translate .4s var(--ease)}
+.lab-step__btn:is(:hover,:focus-visible) svg{translate:6px 0}
+.lab-step__btn:is(:hover,:focus-visible)>span:nth-child(2){text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.lab-step.is-active .lab-step__btn svg{opacity:.25}
+.lab-step p{font:400 17px/1.55 var(--sans);max-width:50ch}
+.lab-step p+p{margin-top:8px}
+.lab__stage{position:sticky;top:calc(var(--nav) + 20px);aspect-ratio:1/1.02;overflow:hidden;isolation:isolate;background:var(--grain) 0 0/240px,var(--paper);border:2px solid var(--ink)}
+.lab__stage::before{content:"";position:absolute;z-index:-1;right:-16%;top:-12%;width:78%;aspect-ratio:1;border-radius:50%;background:var(--green)}
+.lab__stage::after{content:"";position:absolute;z-index:-1;left:-8%;bottom:11%;width:46%;height:12px;background:var(--ink);rotate:-11deg;transform-origin:0 100%}
+.lab__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.lab-scene{position:absolute;inset:0}
+.lab-scene.is-off{visibility:hidden;pointer-events:none}
+.lab-a{display:flex;align-items:stretch;gap:12px;padding:clamp(14px,2vw,26px)}
+.lab-chips{flex:none;display:flex;flex-direction:column;justify-content:center;gap:9px}
+.lab-chip{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 16px 8px 11px;background:var(--cream);color:var(--ink);border:2px solid var(--ink);font:700 16px/1 var(--sans);letter-spacing:-.01em;text-align:left;cursor:pointer;transition:translate .25s var(--ease),box-shadow .25s var(--ease),background-color .25s}
+.lab-chip i{flex:none;display:grid;place-items:center;width:16px;height:16px;background:var(--blue);font:800 14px/1 var(--sans);color:var(--cream);font-style:normal}
+.lab-chip:nth-child(2) i{background:var(--ink)}
+.lab-chip:nth-child(3) i{background:var(--red)}
+.lab-chip:nth-child(4) i{background:var(--green)}
+.lab-chip:nth-child(5) i{background:var(--blue)}
+.lab-chip:is(:hover,:focus-visible){translate:-2px -2px;box-shadow:4px 4px 0 var(--ink)}
+.lab-chip[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.lab-chip[aria-pressed=true] i{background:var(--brand-green)}
+.lab-chip--add{border-style:dashed;margin-top:6px}
+.lab-chip--add i{background:none;color:var(--ink);font-size:20px}
+.lab-chip--add[disabled]{opacity:.45;cursor:default;translate:none;box-shadow:none}
+.lab-a__slot{position:relative;flex:1;min-width:0;display:grid;place-items:center}
+.lab-cardbox{position:relative;width:80mm;height:160mm;zoom:var(--k,.5);margin-right:14%}
+.lab-cardbox>.hero-card{left:0;top:0;transform:none;z-index:2;box-shadow:0 2mm 4mm rgba(20,18,16,.18),0 8mm 18mm rgba(20,18,16,.3)}
+.lab-ghost{position:absolute;left:0;top:0;z-index:1;width:80mm;height:160mm;background:#fff;outline:.2mm solid #dedede;outline-offset:-.1mm;box-shadow:0 2mm 4mm rgba(20,18,16,.12);opacity:0}
+.lab-b{display:grid;place-items:center;padding:14px 10px 76px}
+.lab-b__box{position:relative;width:max-content}
+.lab .sheet{background:none;box-shadow:none}
+.lab .sheet{background:none;box-shadow:none}
+.lab .sheet::before{content:"";position:absolute;inset:0;background:#fff;box-shadow:0 2mm 4mm rgba(20,18,16,.18),0 8mm 18mm rgba(20,18,16,.3);opacity:var(--paper,1)}
+.lab-cover{position:absolute;z-index:6;left:101mm;top:24.5mm;width:81mm;height:161mm;opacity:0}
+.lab__tag{right:auto;left:50%;top:auto;bottom:18px;translate:-50% 0;rotate:none;z-index:7}
+.cr-spec{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:clamp(44px,6vw,84px);background:var(--ink);border:2px solid var(--ink)}
+.cr-spec li{display:grid;grid-template-rows:auto auto 1fr;gap:10px;padding:clamp(20px,2.4vw,30px);background:var(--paper)}
+.cr-spec svg{width:52px;height:52px;margin-bottom:6px}
+.cr-spec h3{font:700 clamp(21px,1.8vw,26px)/1.05 var(--sans);letter-spacing:-.03em}
+.cr-spec p{font:400 16px/1.5 var(--sans)}
+
+/* 4. go */
+.cr-go{position:relative;background:var(--fibre) 0 0/600px,var(--grain) 0 0/240px,var(--blue);color:var(--cream);padding-block:clamp(64px,9vw,120px)}
+.cr-go__motif{position:absolute;top:0;left:max(var(--pad),calc((100vw - 1180px)/2 + var(--pad)));width:clamp(30px,3.4vw,46px);aspect-ratio:1/2;background:var(--brand-green)}
+.cr-go__in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+.cr-go__h{font:700 clamp(34px,5vw,74px)/.95 var(--sans);letter-spacing:-.055em}
+.cr-go__cta{display:grid;gap:14px;justify-items:start}
+.cr-go .cr-hero__note{color:rgba(246,241,228,.82)}
+
+@media (max-width:859px){
+  .cr-hero{grid-template-columns:minmax(0,1fr)}
+  .cr-h1{font-size:min(9.2vw,52px)}
+  .cr-hero__txt{padding:34px var(--pad) 44px}
+  .cr-hero__plate{clip-path:polygon(0 6%,100% 0,100% 100%,0 100%);min-height:420px}
+  .cr-why__head{grid-template-columns:1fr;gap:22px}
+  .cr-why__head .cr-h2,.cr-why__lead{grid-column:1}
+  .cr-photos{grid-template-columns:1fr 1fr}
+  .cr-photos__a{grid-column:1/3}
+  .cr-photos__b{grid-column:1/2;grid-row:2;margin-top:30px}
+  .cr-photos__cap{grid-column:1/3;grid-row:3;margin-top:28px}
+  .cr-r{grid-template-columns:76px 1fr;gap:12px 18px}
+  .cr-r p{grid-column:1/3;padding-top:0}
+  .lab{grid-template-columns:1fr}
+  .lab__stage{position:relative;top:auto;aspect-ratio:4/5}
+  .lab-a{flex-direction:column-reverse}
+  .lab-chips{flex-direction:row;flex-wrap:wrap;justify-content:center}
+  .lab-chip{min-height:40px;padding:6px 12px 6px 9px;font-size:15px}
+  .lab-chip--add{margin-top:0}
+  .lab-cardbox{margin-right:8%}
+  .cr-spec{grid-template-columns:1fr 1fr}
+  .cr-go__in{grid-template-columns:1fr}
+}
+@media (max-width:560px){.cr-spec{grid-template-columns:1fr}}
+.btn--cream{background:var(--cream);color:var(--ink)}
+.btn--cream:is(:hover,:focus-visible){color:var(--cream)}
+.btn--cream .btn__ar{border-left-color:rgba(22,20,15,.35)}
