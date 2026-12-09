@@ -34,8 +34,12 @@ const cuts = [[0.34, 0.45], [0.55, 0.66], [0.75, 0.86]]; // when the feed advanc
 let s0 = 2.2, sEnd = 1, sp = 0, live = true;
 
 function sizeStage() {
-  const pin = $(".stage__pin");
-  sEnd = Math.min((pin.clientHeight - 40) / 740, (innerWidth - 32) / 360);
+  // size against the small viewport (toolbars showing): the pin itself is taller, see .stage__pin
+  const probe = Object.assign(document.createElement("div"), { style: "position:fixed;height:100svh;visibility:hidden;pointer-events:none" });
+  document.body.appendChild(probe);
+  const visible = probe.offsetHeight - (parseFloat(getComputedStyle(html).getPropertyValue("--nav")) || 60);
+  probe.remove();
+  sEnd = Math.min((visible - 40) / 740, (innerWidth - 32) / 360);
   s0 = Math.max(sEnd * 1.25, Math.min(2.5, (innerWidth * 0.97) / 332));
 }
 
