@@ -27,6 +27,16 @@ jobs:
       - name: Build site with Eleventy
         run: npx @11ty/eleventy
 
+      # Internal tools never go public. Strip them from the build output, then
+      # fail the run if anything is left, so a stray `git add .` can't publish them.
+      - name: Remove internal tools from the published site
+        run: |
+          rm -rf _site/book-builder _site/images/books
+          rm -rf _site/_lib/vendor _site/_lib/book-*.js _site/_lib/ean13.js _site/_lib/html-to-markdown.js _site/_lib/tex-to-markdown.js
+          if [ -e _site/book-builder ] || [ -e _site/images/books ] || ls _site/_lib/book-*.js >/dev/null 2>&1; then
+            echo "Internal book tooling found in _site; refusing to deploy" && exit 1
+          fi
+
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
         with:
