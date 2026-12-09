@@ -1,212 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pockit</title>
-    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
-    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-256x256.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Inter:wght@400;600;700&family=Sora:wght@400;600;700;800&family=Source+Code+Pro:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/custom.css">
-    <meta name="theme-color" content="#F4F4F4">
-    <!-- SEO basics -->
-    <meta name="description" content="Smartphone-sized publishing — pocket courses, notebooks and books made to be held, not scrolled. An embarrassingly simple answer to device addiction.">
-    <meta name="keywords" content="Pockit, books, mini, smartphone-sized, digital addiction, study, notes, courses">
-    <meta name="author" content="Ian Allan">
-    <!-- Open Graph (Facebook, LinkedIn, etc.) -->
-    <meta property="og:title" content="Pockit">
-    <meta property="og:description" content="Smartphone-sized publishing — pocket courses, notebooks and books made to be held, not scrolled. An embarrassingly simple answer to device addiction.">
-    <meta property="og:image" content="https://www.pockit.works/images/pockit-social-share.jpg">
-    <meta property="og:url" content="https://www.pockit.works">
-    <meta property="og:type" content="website">
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Pockit">
-    <meta name="twitter:description" content="Smartphone-sized publishing — pocket courses, notebooks and books made to be held, not scrolled. An embarrassingly simple answer to device addiction.">
-    <meta name="twitter:image" content="https://www.pockit.works/images/pockit-social-share.jpg">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pockit</title>
+  <meta name="description" content="Smartphone-sized publishing: pocket courses, notebooks and books made to be held, not scrolled. An embarrassingly simple answer to device addiction.">
+  <meta name="theme-color" content="#ECE5D4">
+  <link rel="canonical" href="https://www.pockit.works/">
+  <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-256x256.png">
+  <meta property="og:title" content="Pockit">
+  <meta property="og:description" content="Smartphone-sized publishing: pocket courses, notebooks and books made to be held, not scrolled. An embarrassingly simple answer to device addiction.">
+  <meta property="og:image" content="https://www.pockit.works/images/site/pockit-social-share.jpg">
+  <meta property="og:url" content="https://www.pockit.works/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pockit">
+  <meta name="twitter:description" content="Smartphone-sized publishing: pocket courses, notebooks and books made to be held, not scrolled. An embarrassingly simple answer to device addiction.">
+  <meta name="twitter:image" content="https://www.pockit.works/images/site/pockit-social-share.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Pockit","url":"https://www.pockit.works/","logo":"https://www.pockit.works/images/site/pockit-logo.png","description":"Smartphone-sized publishing: pocket courses, notebooks and books made to be held, not scrolled. An embarrassingly simple answer to device addiction."}</script>
+  <link rel="preload" href="/fonts/site/jost-400_800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
+  <link rel="stylesheet" href="/css/site/pockit-products.css">
+  <link rel="stylesheet" href="/css/site/home.css">
+  
 </head>
-
-<body class="">
-    <nav class="site-nav">
-  <div class="site-nav-inner">
-    <a class="site-nav-logo" href="/" aria-label="Pockit home">
-      <img src="/images/pockit-logo.png" alt="Pockit">
-    </a>
-
-    <ul class="site-nav-links site-nav-links--left">
-      <li><a href="/course/" class="">Course</a></li>
-      <li><a class="site-nav-link--soon ">Note*</a></li>
-      <li><a class="site-nav-link--soon ">Book*</a></li>
-    </ul>
-
-    <span class="site-nav-soon-note">*Full reveal coming soon</span>
-
-    <ul class="site-nav-links site-nav-links--right">
-      <!-- QR scanner icon — inline SVG (no icon font), same filled-rect
-           QR language as the homepage hero motif. Green when active. -->
-      <li><a href="/qr/" class="site-nav-qr " aria-label="QR scanner" title="QR scanner"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" fill-rule="evenodd"><path d="M2 2h7v7H2zM4 4h3v3H4zM15 2h7v7h-7zM17 4h3v3h-3zM2 15h7v7H2zM4 17h3v3H4zM11 4h2v2h-2zM14 3h2v2h-2zM11 8h2v2h-2zM13 11h2v2h-2zM17 12h2v2h-2zM20 14h2v2h-2zM11 16h2v2h-2zM15 18h2v2h-2zM19 19h2v2h-2zM12 19h2v2h-2z"/></svg></a></li>
-      <li><a href="/about/" class="">About</a></li>
-      <li><a href="#modal-contact" data-modal-open="modal-contact">Contact</a></li>
-    </ul>
-
-    <!-- Mobile-only hamburger/close toggle — hidden above the 640px
-         breakpoint, where the two <ul> lists above just render inline
-         as normal. Below it, this button shows instead of them, and
-         toggling body.is-nav-open (see custom.js) turns .site-nav-
-         inner itself into a full-screen overlay showing the SAME
-         lists (see custom.css), rather than duplicating the nav
-         links into separate mobile-only markup. -->
-    <button type="button" class="site-nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-      <span class="site-nav-toggle-bar"></span>
-      <span class="site-nav-toggle-bar"></span>
-      <span class="site-nav-toggle-bar"></span>
-    </button>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+  <div class="nav__in">
+    <a class="nav__logo" href="/" aria-label="Pockit home"><img src="/images/site/pockit-logo.png" alt="" width="34" height="32"></a>
+    <nav class="nav__menu" id="menu" aria-label="Main">
+      <ul class="nav__l">
+        <li><a class="roll-link" href="/course/"><span class="roll" data-t="Course"><span>Course</span></span></a></li>
+        <li><span class="nav__soon" title="Full reveal coming soon">Note<span class="ast">*</span></span></li>
+        <li><span class="nav__soon" title="Full reveal coming soon">Book<span class="ast">*</span></span></li>
+        <li><span class="nav__fn">* Full reveal coming soon</span></li>
+      </ul>
+      <ul class="nav__r">
+        <li><a class="roll-link nav__qr" href="/qr/" aria-label="QR scanner"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" fill-rule="evenodd"><path d="M2 2h7v7H2zM4 4h3v3H4zM15 2h7v7h-7zM17 4h3v3h-3zM2 15h7v7H2zM4 17h3v3H4zM11 4h2v2h-2zM14 3h2v2h-2zM11 8h2v2h-2zM13 11h2v2h-2zM17 12h2v2h-2zM20 14h2v2h-2zM11 16h2v2h-2zM15 18h2v2h-2zM19 19h2v2h-2zM12 19h2v2h-2z"/></svg></a></li>
+        <li><a class="roll-link" href="/about/"><span class="roll" data-t="About"><span>About</span></span></a></li>
+        <li><a class="roll-link" href="#modal-contact" data-modal-open><span class="roll" data-t="Contact"><span>Contact</span></span></a></li>
+      </ul>
+    </nav>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu"><span class="nav__tl">Menu</span><span class="nav__bars" aria-hidden="true"><i></i><i></i></span></button>
   </div>
-</nav>
+</header>
 
-    
-<section class="hp-hero">
-  <div class="hp-hero-photo"></div>
-
-  <div class="hp-hero-inner">
-    <div class="hp-hero-panel-shadow">
-      <div class="hp-hero-panel">
-        <h1>Believe</h1>
-        <p>Our future creative leaders will be those who don't view the world through this screen.</p>
-
-        <a class="hp-hero-scroll" href="#hp-next" aria-label="Scroll down">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 9l6 6 6-6"/>
-          </svg>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="hp-next" class="hp-better-section">
-  <div class="hp-better-track">
-    <div class="hp-better-sticky">
-      <div class="hp-better-wrap">
-        <div class="hp-better-carousel">
-          <div class="hp-better-slide is-active">
-            <img class="hp-better-img--1" src="/images/hp-better-01.jpg" alt="Three commuters on a train, all checking their phones instead of each other.">
-            <div class="hp-better-frame hp-better-frame--1">
-              <div class="hp-better-frame-text">
-                <p>We won't solve our problems this way.</p>
-              </div>
-              <div class="hp-better-frame-window"></div>
-            </div>
-          </div>
-
-          <div class="hp-better-slide">
-            <img class="hp-better-img--2" src="/images/hp-better-02.jpg" alt="A busy cafe, a man checking his phone at a crowded table.">
-            <div class="hp-better-frame hp-better-frame--2">
-              <div class="hp-better-frame-text">
-                <p>We're better than this.</p>
-              </div>
-              <div class="hp-better-frame-window"></div>
-            </div>
-          </div>
-
-          <div class="hp-better-slide">
-            <img class="hp-better-img--3" src="/images/hp-better-03.jpg" alt="A woman checking her phone at a table stacked with books.">
-            <div class="hp-better-frame hp-better-frame--3">
-              <div class="hp-better-frame-text">
-                <p>It doesn't actually matter.</p>
-              </div>
-              <div class="hp-better-frame-window"></div>
-            </div>
-          </div>
-
-          <div class="hp-better-dots">
-            <button type="button" class="hp-better-dot is-active" data-slide="0" aria-label="Show slide 1"></button>
-            <button type="button" class="hp-better-dot" data-slide="1" aria-label="Show slide 2"></button>
-            <button type="button" class="hp-better-dot" data-slide="2" aria-label="Show slide 3"></button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="hp-wobble-arrow" aria-hidden="true">
-  <svg width="1415" height="540" viewBox="0 0 1415 540">
-    <path class="hp-wobble-arrow-curl" d="
-      M 883 10
-      C 800 60, 900 110, 780 170
-      C 660 230, 620 260, 780 320
-      C 850 365, 800 420, 700 430
-      C 600 440, 530 460, 540 520
-    "/>
-    <polygon class="hp-wobble-arrow-head" points="534,514 546,514 540,526"/>
-  </svg>
-</div>
-
-<section class="page-section hp-so-what-then">
-  <div class="page-section-inner">
-    <h2>So what then?</h2>
-  </div>
-</section>
-
-<section class="page-section hp-products-section">
-  <div class="page-section-inner page-section-inner--wide page-section-inner--intro-left">
-    <h1>Books. Smartphone-sized books.</h1>
-    <p class="page-section-intro">Real meatspace books and DIY publishing tools to create your own.</p>
-
-    <div class="hp-product-dots" role="tablist" aria-label="Product">
-      <button type="button" class="hp-product-dot is-active" data-slide="0" aria-label="Show Pockit Course"></button>
-      <button type="button" class="hp-product-dot" data-slide="1" aria-label="Show Pockit Note"></button>
-      <button type="button" class="hp-product-dot" data-slide="2" aria-label="Show Pockit Book"></button>
-    </div>
-
-    <div class="hp-product-grid">
-      <div class="hp-product-column">
-        <div class="hp-product-visual hp-product-visual--course">
-          <div class="hero-card-stack">
-            <div class="hero-card-back"></div>
-
-            <div class="hero-card">
-              <div class="hero-card-header">
-                <div class="hero-card-punch"></div>
-                <div class="hero-card-header-stack">
-                  <div class="hero-card-header-text">Getting Started</div>
-                  <div class="hero-card-lesson-count">1 of 2</div>
-                </div>
-              </div>
-
-              <div class="hero-card-body">
-                <span class="hero-card-wire-heading"></span>
-
-                <div class="hero-card-wire-text">
-                  <span class="hero-card-wire-line"></span>
-                  <span class="hero-card-wire-line"></span>
-                  <span class="hero-card-wire-line is-short"></span>
-                </div>
-
-                <div class="hero-card-wire-image">
-                  <svg viewBox="0 0 24 24">
-                    <rect x="3" y="5" width="18" height="14" rx="2"/>
-                    <circle cx="8.5" cy="10" r="1.5"/>
-                    <path d="M21 16l-5-5-6 6-2-2-5 4"/>
-                  </svg>
-                </div>
-
-                <div class="hero-card-wire-text">
-                  <span class="hero-card-wire-line"></span>
-                  <span class="hero-card-wire-line is-short"></span>
-                </div>
-
-                <div class="hero-card-wire-link">
-                  <div class="hero-card-wire-text hero-card-wire-link-text">
-                    <span class="hero-card-wire-line is-short"></span>
-                    <span class="hero-card-wire-line"></span>
-                  </div>
-                  <svg class="hero-card-wire-qr" viewBox="0 0 24 24">
+  <main id="main">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="hp-qr" viewBox="0 0 24 24">
                     <rect x="1" y="1" width="6" height="6"/>
                     <rect x="3" y="3" width="2" height="2"/>
                     <rect x="17" y="1" width="6" height="6"/>
@@ -251,7 +94,116 @@
                     <rect x="16" y="20" width="2" height="2"/>
                     <rect x="18" y="20" width="2" height="2"/>
                     <rect x="20" y="20" width="2" height="2"/>
+                  </symbol><filter id="hp-note-grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><filter id="ink" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="1" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+
+
+
+<div class="stage" data-stage>
+  <div class="stage__pin">
+    <div class="dev" data-dev>
+      <div class="dev__body">
+        <div class="dev__screen">
+          <div class="dev__bar" aria-hidden="true"><span class="dev__time">9:41</span><i class="dev__punch"></i><span class="dev__badge">99+</span></div>
+          <div class="feed" data-feed>
+            <section class="panel panel--hero" aria-labelledby="h1">
+              <h1 id="h1" class="h1">Believe<i class="dot" aria-hidden="true"></i></h1>
+              <p class="lede">Our future creative leaders will be those who don't view the world through <span class="hl">this screen.</span></p>
+            </section>
+            <figure class="panel panel--photo">
+              <div class="panel__ph"><img src="/images/site/hp-better-01.jpg" width="960" height="539" decoding="async" alt="Three commuters on a train, all checking their phones instead of each other."></div>
+              <figcaption><span class="panel__n" aria-hidden="true"><b class="sy sy--tri"></b></span>We won't solve our problems this way.</figcaption>
+            </figure>
+            <figure class="panel panel--photo">
+              <div class="panel__ph"><img src="/images/site/hp-better-02.jpg" width="960" height="539" decoding="async" alt="A busy cafe, a man checking his phone at a crowded table."></div>
+              <figcaption><span class="panel__n" aria-hidden="true"><b class="sy sy--dot"></b></span>We're better than this.</figcaption>
+            </figure>
+            <figure class="panel panel--photo">
+              <div class="panel__ph"><img src="/images/site/hp-better-03.jpg" width="960" height="539" decoding="async" alt="A woman checking her phone at a table stacked with books."></div>
+              <figcaption><span class="panel__n" aria-hidden="true"><b class="sy sy--sq"></b></span>It doesn't actually matter.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+    <span class="shape shape--disc" data-shape="disc" aria-hidden="true"></span>
+    <span class="shape shape--bar" data-shape="bar" aria-hidden="true"></span>
+    <span class="shape shape--tri" data-shape="tri" aria-hidden="true"></span>
+    <span class="shape shape--rule" aria-hidden="true"></span>
+    <p class="strip strip--a" data-bubble aria-hidden="true"><span class="strip__t">ping<i>!</i></span></p>
+    <p class="strip strip--b" data-bubble aria-hidden="true"><b class="strip__t">99<i>+</i></b><span>unread</span></p>
+    <p class="strip strip--c" data-bubble aria-hidden="true"><span class="strip__t"><i>@</i>everyone</span></p>
+    <p class="vert" aria-hidden="true">Pockit &middot; The smartphone-sized publisher</p>
+    <p class="cue" data-cue aria-hidden="true">Scroll</p>
+  </div>
+</div>
+
+
+<section class="band sowhat" aria-labelledby="sw-h">
+  <div class="wrap sowhat__in">
+    <h2 id="sw-h" class="sowhat__h" data-sw><span>So what</span><span>then?</span></h2>
+    <div class="sowhat__motif" aria-hidden="true">
+      <svg class="sowhat__arrow" data-arrow viewBox="0 0 100 200" width="100" height="200"><path d="M38 0h24v118h28L50 190 10 118h28z" fill="#16140F"/></svg>
+    </div>
+  </div>
+</section>
+
+
+<section class="band prod" id="products" aria-labelledby="prod-h">
+  <div class="wrap">
+    <div class="prod__head">
+      <p class="mark" aria-hidden="true"><span>Products</span></p>
+      <div>
+        <h2 id="prod-h" class="h2 prod__h">Books.<br>Smartphone-sized<br>books.</h2>
+        <p class="prod__intro">Real meatspace books and DIY publishing tools to create your own.</p>
+      </div>
+    </div>
+
+    <div class="desk" data-desk>
+      <article class="piece">
+        <div class="piece__vis" data-tilt="-1.6">
+          <p class="flag" data-burst aria-hidden="true">Available now</p>
+          <div class="pv" data-fit="91x161">
+        <div class="hp-product-visual hp-product-visual--course">
+          <div class="hero-card-stack">
+            <div class="hero-card-back"></div>
+
+            <div class="hero-card">
+              <div class="hero-card-header">
+                <div class="hero-card-punch"></div>
+                <div class="hero-card-header-stack">
+                  <div class="hero-card-header-text">Getting Started</div>
+                  <div class="hero-card-lesson-count">1 of 2</div>
+                </div>
+              </div>
+
+              <div class="hero-card-body">
+                <span class="hero-card-wire-heading"></span>
+
+                <div class="hero-card-wire-text">
+                  <span class="hero-card-wire-line"></span>
+                  <span class="hero-card-wire-line"></span>
+                  <span class="hero-card-wire-line is-short"></span>
+                </div>
+
+                <div class="hero-card-wire-image">
+                  <svg viewBox="0 0 24 24">
+                    <rect x="3" y="5" width="18" height="14" rx="2"/>
+                    <circle cx="8.5" cy="10" r="1.5"/>
+                    <path d="M21 16l-5-5-6 6-2-2-5 4"/>
                   </svg>
+                </div>
+
+                <div class="hero-card-wire-text">
+                  <span class="hero-card-wire-line"></span>
+                  <span class="hero-card-wire-line is-short"></span>
+                </div>
+
+                <div class="hero-card-wire-link">
+                  <div class="hero-card-wire-text hero-card-wire-link-text">
+                    <span class="hero-card-wire-line is-short"></span>
+                    <span class="hero-card-wire-line"></span>
+                  </div>
+                  <svg class="hero-card-wire-qr" viewBox="0 0 24 24" aria-hidden="true"><use href="#hp-qr"/></svg>
                 </div>
 
                 <div class="hero-card-wire-task">
@@ -285,23 +237,21 @@
             </div>
           </div>
         </div>
-
-        <div class="feature-item feature-item--course">
-          <h3>Pockit Course</h3>
-          <p>An ingenious DIY publishing tool for making tactile workbooks in our last-minute, chronically-distracted classrooms.</p>
-          <a class="feature-item-link" href="/course/">Discover the Pockit Course &rarr;</a>
+          </div>
         </div>
-      </div>
+        <div class="piece__tx">
+          <h3 class="h3"><a class="titlelink" href="/course/"><span class="roll" data-t="Pockit Course"><span>Pockit Course</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h3>
+          <p>An ingenious DIY publishing tool for making tactile workbooks in our last-minute, chronically-distracted classrooms.</p>
+          <a class="textlink" href="/course/"><span class="roll" data-t="Discover the Pockit Course &rarr;"><span>Discover the Pockit Course &rarr;</span></span></a>
+        </div>
+      </article>
 
-      <div class="hp-product-column">
+      <article class="piece">
+        <div class="piece__vis" data-tilt="1.2">
+          <div class="pv" data-fit="88x160">
         <div class="hp-product-visual hp-product-visual--note">
           <div class="hp-product-note">
-            <svg width="0" height="0" style="position: absolute;">
-              <filter id="hp-note-grain">
-                <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
-                <feColorMatrix type="saturate" values="0"/>
-              </filter>
-            </svg>
+            
             <div class="hp-product-note-grain"></div>
             <div class="hp-product-note-notch"></div>
             <div class="hp-product-note-elastic"></div>
@@ -313,15 +263,18 @@
             <div class="hero-cover-front-contact"><span>Name | Intent | Date</span></div>
           </div>
         </div>
-
-        <div class="feature-item">
-          <h3>Pockit Note<span class="text-soon-mark">*</span></h3>
-          <p>Opinionated notebooks to help you think and get things done. DIY publishing or readymade, used in harmony with other Pockit products.</p>
-          <span class="feature-item-soon">* Full reveal coming soon</span>
+          </div>
         </div>
-      </div>
+        <div class="piece__tx">
+          <h3 class="h3">Pockit Note<span class="ast">*</span></h3>
+          <p>Opinionated notebooks to help you think and get things done. DIY publishing or readymade, used in harmony with other Pockit products.</p>
+          <p class="tag">* Full reveal coming soon</p>
+        </div>
+      </article>
 
-      <div class="hp-product-column">
+      <article class="piece">
+        <div class="piece__vis" data-tilt="-0.8">
+          <div class="pv" data-fit="81x161">
         <div class="hp-product-visual hp-product-visual--book">
           <div class="hero-cover-front">
             <div class="hero-cover-front-info">
@@ -334,177 +287,291 @@
             <div class="hero-cover-front-mark"></div>
           </div>
         </div>
-
-        <div class="feature-item feature-item--book">
-          <h3>Pockit Book<span class="text-soon-mark">*</span></h3>
+          </div>
+        </div>
+        <div class="piece__tx">
+          <h3 class="h3">Pockit Book<span class="ast">*</span></h3>
           <p>Books, smartphone-sized, too easy. Put one where your phone normally goes and rediscover time and space.</p>
-          <span class="feature-item-soon">* Full reveal coming soon</span>
+          <p class="tag">* Full reveal coming soon</p>
         </div>
-      </div>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="page-section hp-course-spotlight">
-  <div class="page-section-inner page-section-inner--wide">
-    <h2>The Pockit Course: Available now!</h2>
 
-    <div class="feature-grid-2">
-      <div class="feature-item">
-        <div class="feature-item-art">
-          <svg viewBox="0 0 400 240">
-            <rect width="400" height="240" fill="#f6f6f6"/>
+<section class="band cut" id="course" aria-labelledby="cut-h">
+  <span class="cut__disc" aria-hidden="true"></span>
+  <span class="cut__bar" aria-hidden="true"></span>
+  <span class="cut__line" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="cut__grid">
+      <h2 id="cut-h" class="cut__h"><span class="mark mark--g" aria-hidden="true"><span>Featured</span></span><b class="cut__big">Pockit</b><b class="cut__big">Course</b><b class="cut__now">Available now!</b></h2>
+      <ol class="steps">
+        <li class="step">
+          <span class="num num--sq" aria-hidden="true">1</span>
+          <h3 class="h3">Create lesson cards</h3>
+          <p>A Pockit Course is made up of sets of lesson cards, rapidly built using a just-right collection of learning blocks.</p>
+          <p>A lesson can be just a few cards, but you can make as many as you like.</p>
+        </li>
+        <li class="step">
+          <span class="num num--dot" aria-hidden="true">2</span>
+          <h3 class="h3">Print, cut, learn and treasure</h3>
+          <p>Print your lesson cards, and at the start of your class your students mindfully cut them out and slot them into their Pockit Course folder.</p>
+          <p>Oh, and they're smartphone-sized, because of course they are.</p>
+        </li>
+      </ol>
+      <div class="sheetwrap">
+        <button class="sheet__hit" type="button" data-snip tabindex="-1" aria-hidden="true"></button>
+        <div class="sheet" data-sheet aria-hidden="true">
+          
+            <div class="hero-card">
+              <div class="hero-card-header">
+                <div class="hero-card-punch"></div>
+                <div class="hero-card-header-stack">
+                  <div class="hero-card-header-text">Getting Started</div>
+                  <div class="hero-card-lesson-count">1 of 3</div>
+                </div>
+              </div>
 
-            <g transform="translate(200 120) scale(0.82) translate(-200 -120)">
-              <rect x="20" y="20" width="360" height="196" rx="10" fill="#ececec" stroke="#ddd" stroke-width="2"/>
-              <rect x="30" y="30" width="340" height="180" rx="6" fill="#fff" stroke="#ddd" stroke-width="1.5"/>
-              <rect x="10" y="219" width="380" height="10" rx="5" fill="#ececec" stroke="#ddd" stroke-width="2"/>
-              <rect x="180" y="222" width="40" height="4" rx="2" fill="#ddd"/>
+              <div class="hero-card-body">
+                <span class="hero-card-wire-heading"></span>
 
-              <rect x="30" y="30" width="64" height="180" fill="#f2f2f2"/>
-              <rect x="42" y="46" width="36" height="8" rx="3" fill="var(--brand-green)"/>
-              <rect x="42" y="62" width="36" height="8" rx="3" fill="#ddd"/>
-              <rect x="42" y="78" width="36" height="8" rx="3" fill="#ddd"/>
+                <div class="hero-card-wire-text">
+                  <span class="hero-card-wire-line"></span>
+                  <span class="hero-card-wire-line"></span>
+                  <span class="hero-card-wire-line is-short"></span>
+                </div>
 
-              <rect x="120" y="54" width="64" height="128" rx="5" fill="#fff" stroke="#ddd" stroke-width="2"/>
-              <line x1="128" y1="72" x2="168" y2="72" stroke="#ddd" stroke-width="3"/>
-              <line x1="128" y1="86" x2="152" y2="86" stroke="#e5e5e5" stroke-width="2"/>
+                <div class="hero-card-wire-image">
+                  <svg viewBox="0 0 24 24">
+                    <rect x="3" y="5" width="18" height="14" rx="2"/>
+                    <circle cx="8.5" cy="10" r="1.5"/>
+                    <path d="M21 16l-5-5-6 6-2-2-5 4"/>
+                  </svg>
+                </div>
 
-              <rect x="200" y="54" width="64" height="128" rx="5" fill="#fff" stroke="#ddd" stroke-width="2"/>
-              <line x1="208" y1="72" x2="248" y2="72" stroke="#ddd" stroke-width="3"/>
-              <line x1="208" y1="86" x2="232" y2="86" stroke="#e5e5e5" stroke-width="2"/>
+                <div class="hero-card-wire-text">
+                  <span class="hero-card-wire-line"></span>
+                  <span class="hero-card-wire-line is-short"></span>
+                </div>
 
-              <circle cx="232" cy="104" r="8" fill="var(--brand-green)"/>
-              <line x1="226" y1="104" x2="238" y2="104" stroke="#fff" stroke-width="2"/>
-              <line x1="232" y1="98" x2="232" y2="110" stroke="#fff" stroke-width="2"/>
-              <path d="M232 112 L237 118 L227 118 Z" fill="#fff" stroke="#ddd" stroke-width="1.5" stroke-linejoin="round"/>
-              <rect x="198" y="118" width="68" height="16" rx="4" fill="#fff" stroke="#ddd" stroke-width="1.5"/>
-              <rect x="210" y="122" width="9" height="9" rx="1" fill="#eee"/>
-              <rect x="222" y="122" width="9" height="9" rx="1" fill="#eee"/>
-              <rect x="234" y="122" width="9" height="9" rx="1" fill="var(--brand-green)"/>
-              <rect x="246" y="122" width="9" height="9" rx="1" fill="#eee"/>
+                <div class="hero-card-wire-link">
+                  <div class="hero-card-wire-text hero-card-wire-link-text">
+                    <span class="hero-card-wire-line is-short"></span>
+                    <span class="hero-card-wire-line"></span>
+                  </div>
+                  <svg class="hero-card-wire-qr" viewBox="0 0 24 24" aria-hidden="true"><use href="#hp-qr"/></svg>
+                </div>
 
-              <rect x="280" y="54" width="64" height="128" rx="5" fill="#fff" stroke="#ddd" stroke-width="2"/>
-              <line x1="288" y1="72" x2="328" y2="72" stroke="#ddd" stroke-width="3"/>
-              <line x1="288" y1="86" x2="312" y2="86" stroke="#e5e5e5" stroke-width="2"/>
-            </g>
+                <div class="hero-card-wire-task">
+                  <span class="hero-card-wire-question"></span>
+                  <div class="hero-card-wire-answer">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-card-footer">
+                <div class="hero-card-footer-text">Pockit Course</div>
+                <div class="hero-card-number">1</div>
+              </div>
+            </div>
+
+          
+            <div class="hero-card">
+              <div class="hero-card-header">
+                <div class="hero-card-punch"></div>
+                <div class="hero-card-header-stack">
+                  <div class="hero-card-header-text">Getting Started</div>
+                  <div class="hero-card-lesson-count">2 of 3</div>
+                </div>
+              </div>
+
+              <div class="hero-card-body">
+                <span class="hero-card-wire-heading"></span>
+
+                <div class="hero-card-wire-text">
+                  <span class="hero-card-wire-line"></span>
+                  <span class="hero-card-wire-line"></span>
+                  <span class="hero-card-wire-line is-short"></span>
+                </div>
+
+                <div class="hero-card-wire-image">
+                  <svg viewBox="0 0 24 24">
+                    <rect x="3" y="5" width="18" height="14" rx="2"/>
+                    <circle cx="8.5" cy="10" r="1.5"/>
+                    <path d="M21 16l-5-5-6 6-2-2-5 4"/>
+                  </svg>
+                </div>
+
+                <div class="hero-card-wire-text">
+                  <span class="hero-card-wire-line"></span>
+                  <span class="hero-card-wire-line is-short"></span>
+                </div>
+
+                <div class="hero-card-wire-link">
+                  <div class="hero-card-wire-text hero-card-wire-link-text">
+                    <span class="hero-card-wire-line is-short"></span>
+                    <span class="hero-card-wire-line"></span>
+                  </div>
+                  <svg class="hero-card-wire-qr" viewBox="0 0 24 24" aria-hidden="true"><use href="#hp-qr"/></svg>
+                </div>
+
+                <div class="hero-card-wire-task">
+                  <span class="hero-card-wire-question"></span>
+                  <div class="hero-card-wire-answer">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-card-footer">
+                <div class="hero-card-footer-text">Pockit Course</div>
+                <div class="hero-card-number">2</div>
+              </div>
+            </div>
+
+          
+            <div class="hero-card">
+              <div class="hero-card-header">
+                <div class="hero-card-punch"></div>
+                <div class="hero-card-header-stack">
+                  <div class="hero-card-header-text">Getting Started</div>
+                  <div class="hero-card-lesson-count">3 of 3</div>
+                </div>
+              </div>
+
+              <div class="hero-card-body">
+                <span class="hero-card-wire-heading"></span>
+
+                <div class="hero-card-wire-text">
+                  <span class="hero-card-wire-line"></span>
+                  <span class="hero-card-wire-line"></span>
+                  <span class="hero-card-wire-line is-short"></span>
+                </div>
+
+                <div class="hero-card-wire-image">
+                  <svg viewBox="0 0 24 24">
+                    <rect x="3" y="5" width="18" height="14" rx="2"/>
+                    <circle cx="8.5" cy="10" r="1.5"/>
+                    <path d="M21 16l-5-5-6 6-2-2-5 4"/>
+                  </svg>
+                </div>
+
+                <div class="hero-card-wire-text">
+                  <span class="hero-card-wire-line"></span>
+                  <span class="hero-card-wire-line is-short"></span>
+                </div>
+
+                <div class="hero-card-wire-link">
+                  <div class="hero-card-wire-text hero-card-wire-link-text">
+                    <span class="hero-card-wire-line is-short"></span>
+                    <span class="hero-card-wire-line"></span>
+                  </div>
+                  <svg class="hero-card-wire-qr" viewBox="0 0 24 24" aria-hidden="true"><use href="#hp-qr"/></svg>
+                </div>
+
+                <div class="hero-card-wire-task">
+                  <span class="hero-card-wire-question"></span>
+                  <div class="hero-card-wire-answer">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-card-footer">
+                <div class="hero-card-footer-text">Pockit Course</div>
+                <div class="hero-card-number">3</div>
+              </div>
+            </div>
+
+          <svg class="cutlines" viewBox="0 0 297 210" preserveAspectRatio="none">
+            <rect x="14.25" y="25" width="80" height="160" pathLength="100"/>
+            <rect x="108.5" y="25" width="80" height="160" pathLength="100"/>
+            <rect x="202.75" y="25" width="80" height="160" pathLength="100"/>
           </svg>
         </div>
-        <h3><span class="feature-item-number">1.</span> Create lesson cards</h3>
-        <p>
-          A Pockit Course is made up of sets of lesson cards, rapidly built using a just-right collection of learning blocks.</p>
-          <p>A lesson can be just a few cards, but you can make as many as you like. </p>
-      </div>
-
-      <div class="feature-item">
-        <div class="feature-item-art">
-          <svg viewBox="0 0 400 240">
-            <rect width="400" height="240" fill="#f6f6f6"/>
-
-            <rect x="20" y="49" width="200" height="142" rx="4" fill="#fff" stroke="#ddd" stroke-width="2"/>
-            <path d="M196 49 L196 73 L220 73 Z" fill="#e5e5e5" stroke="#ddd" stroke-width="1"/>
-            <line x1="196" y1="49" x2="220" y2="73" stroke="#ccc" stroke-width="1"/>
-
-            <rect x="66" y="72" width="48" height="96" rx="2" fill="#fff" stroke="#bbb" stroke-width="1.5" stroke-dasharray="4 3"/>
-            <line x1="66" y1="84" x2="114" y2="84" stroke="#eee" stroke-width="1"/>
-            <line x1="66" y1="156" x2="114" y2="156" stroke="#eee" stroke-width="1"/>
-            <rect x="126" y="72" width="48" height="96" rx="2" fill="#fff" stroke="#bbb" stroke-width="1.5" stroke-dasharray="4 3"/>
-            <line x1="126" y1="84" x2="174" y2="84" stroke="#eee" stroke-width="1"/>
-            <line x1="126" y1="156" x2="174" y2="156" stroke="#eee" stroke-width="1"/>
-
-            <rect x="297" y="52" width="64" height="118" rx="7" fill="#fff" stroke="#ddd" stroke-width="2.3" transform="rotate(11 329 111)"/>
-            <rect x="284" y="56" width="64" height="118" rx="7" fill="#fff" stroke="#ddd" stroke-width="2.3" transform="rotate(6 316 115)"/>
-            <rect x="270" y="61" width="64" height="118" rx="7" fill="var(--brand-green)" stroke="none"/>
-            <line x1="284" y1="89" x2="320" y2="89" stroke="#fff" stroke-width="2.3"/>
-            <line x1="284" y1="103" x2="307" y2="103" stroke="#fff" stroke-width="2.3"/>
-          </svg>
-        </div>
-        <h3><span class="feature-item-number">2.</span> Print, cut, learn and treasure</h3>
-        <p>
-          Print your lesson cards, and at the start of your class your students mindfully cut them out and slot them into their Pockit Course folder.</p>
-          <p>Oh, and they're smartphone-sized, because of course they are.
-        </p>
+        <button class="cut__tag" type="button" data-snip data-snip-tag aria-pressed="false"><span aria-hidden="true">&#9986;</span> <span data-snip-label>cut along the line</span></button>
       </div>
     </div>
-
-    <div class="hp-course-spotlight-cta">
-      <a class="hero-cta" href="/course/">Discover the Pockit Course</a>
-    </div>
-  </div>
-</section>
-
-<section class="page-section page-section--alt">
-  <div class="page-section-inner page-section-inner--wide page-section-inner--intro-left">
-    <h2>The medium is the message</h2>
-    <p class="page-section-intro">Cutting, holding, reading, and writing by hand plants you in your real world and away from algorithmic concoctions.</p>
-    <p class="page-section-cta">It's the first step in <a href="/about/">reclaiming our value(s) &rarr;</a></p>
+    <p class="cut__cta"><a class="btn btn--go" href="/course/"><span class="btn__t roll" data-t="Discover the Pockit Course"><span>Discover the Pockit Course</span></span><span class="btn__ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
   </div>
 </section>
 
 
-    <footer class="site-footer">
-  <div class="site-footer-inner">
-    <div class="site-footer-brand">
-      <img src="/images/pockit-logo.png" alt="Pockit" class="site-footer-logo">
-      <p>The smartphone-sized publisher.</p>
+<section class="band close" aria-labelledby="close-h">
+  <div class="wrap close__in">
+    <div class="close__tx">
+      <p class="mark mark--c" aria-hidden="true"><span>About</span></p>
+      <h2 id="close-h" class="h2 close__h"><span>The medium</span><span>is the</span><span>message</span></h2>
+      <div class="close__copy">
+        <p>Cutting, holding, reading, and writing by hand plants you in your real world and away from algorithmic concoctions.</p>
+        <p>It's the first step in <a class="textlink" href="/about/"><span class="roll" data-t="reclaiming our value(s) &rarr;"><span>reclaiming our value(s) &rarr;</span></span></a></p>
+      </div>
     </div>
-
-    <nav class="site-footer-links" aria-label="Products">
-      <span class="site-footer-links-heading">Products</span>
-      <a href="/course/" class="">Course</a>
-      <a class="site-footer-link--soon">Note*</a>
-      <a class="site-footer-link--soon">Book*</a>
-      <span class="site-footer-soon-note">*Full reveal coming soon</span>
-    </nav>
-
-    <nav class="site-footer-links" aria-label="Company">
-      <span class="site-footer-links-heading">Company</span>
-      <a href="/about/" class="">About</a>
-      <a href="#modal-contact" data-modal-open="modal-contact">Contact</a>
-    </nav>
+    <figure class="close__fig">
+      <span class="close__back" aria-hidden="true"></span>
+      <div class="close__ph"><img src="/images/site/hp-hero-bg05.jpg" width="1920" height="969" loading="lazy" alt="Two children sit on a beach with their backs to us, watching waves break."></div>
+      <span class="close__mark" aria-hidden="true"></span>
+    </figure>
   </div>
+</section>
 
-  <div class="site-footer-bottom">
-    <p>&copy; 2026 Pockit. All rights reserved.</p>
+  </main>
+  <footer class="foot">
+  <div class="foot__in">
+    <div class="foot__brand">
+      <span class="foot__mark" aria-hidden="true"></span>
+      <p class="foot__tag">The smartphone-sized<br>publisher.</p>
+    </div>
+    <div class="foot__links">
+      <nav aria-label="Products">
+        <ul>
+          <li><a href="/course/">Course</a></li>
+          <li><span class="foot__soon">Note<span class="ast">*</span></span></li>
+          <li><span class="foot__soon">Book<span class="ast">*</span></span></li>
+        </ul>
+        <small>* Full reveal coming soon</small>
+      </nav>
+      <nav aria-label="Company">
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="#modal-contact" data-modal-open>Contact</a></li>
+        </ul>
+      </nav>
+    </div>
   </div>
+  <p class="foot__legal"><span>&copy; 2026 Pockit. All rights reserved.</span></p>
 </footer>
 
-    
-<div id="modal-contact" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-contact-title" inert>
-    <div class="modal-content">
-        <button type="button" class="modal-close" aria-label="Close contact form">
-            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="M2 2l16 16M18 2L2 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-        </button>
-        <div class="modal-scroll">
-            <div class="form-container">
-                <h2 id="modal-contact-title">Get in touch</h2>
-                <p class="form-subtitle">Got a question, or just want to say hello? I'll reply.</p>
+  <dialog id="modal-contact" class="modal" aria-labelledby="modal-contact-title">
+  <div class="modal__card">
+    <button type="button" class="modal__close" aria-label="Close contact form" data-modal-close>
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2 2l16 16M18 2L2 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <h2 id="modal-contact-title">Get in touch</h2>
+    <p class="modal__sub">Got a question, or just want to say hello? I'll reply.</p>
+    <form action="https://formspree.io/f/mnpqkaql" method="POST">
+      <label><span>Name</span><input type="text" name="name" autocomplete="name" required></label>
+      <label><span>Email address</span><input type="email" name="email" autocomplete="email" required></label>
+      <label><span>Your message</span><textarea name="message" rows="5" required></textarea></label>
+      <input type="hidden" name="_subject" value="Message received through pockit.works">
+      <button type="submit" class="btn"><span class="btn__t roll" data-t="Send message"><span>Send message</span></span></button>
+      <p class="modal__note">You're directly contacting <a href="https://ianallannz.github.io" target="_blank" rel="noopener">Ian Allan on the East Coast, New Zealand</a>.</p>
+    </form>
+  </div>
+</dialog>
 
-                <form class="formspree-form" action="https://formspree.io/f/mnpqkaql" method="POST">
-                    <div class="form-row">
-                        <div class="form-col">
-                            <input type="text" name="name" class="form-control" placeholder="Name" required>
-                        </div>
-                        <div class="form-col">
-                            <input type="email" name="email" class="form-control" placeholder="Email address" required>
-                        </div>
-                    </div>
-                    <div class="form-full">
-                        <textarea name="message" class="form-control" placeholder="Your message" rows="6" required></textarea>
-                    </div>
-                    <input type="hidden" name="_subject" value="Message received through pockit.works">
-                    <button type="submit" class="hero-cta">Send message</button>
-                    <p class="form-note">You're directly contacting <a href="https://ianallannz.github.io" target="_blank" rel="noopener">Ian Allan on the East Coast, New Zealand</a>.</p>
-                </form>
-            </div>
-        </div>
-    </div>
-</div>
-
-
-    <script src="/js/custom.js" defer></script>
+  <script src="/js/site/main.js" defer></script>
 </body>
-
 </html>

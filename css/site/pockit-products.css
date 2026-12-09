@@ -1,0 +1,552 @@
+/* Verbatim from pockit/src/css/custom.css (hero card, cover, product visuals). Do not restyle. */
+:root{--brand-green:#00BB27}
+/* A second card directly behind .hero-card, same position but rotated
+   a little further — since both share a centre, that fans its corners
+   out just past the front card's edges, reading as a card peeking out
+   from behind rather than a deliberately offset second element. No
+   header/footer of its own: at that sliver of visibility there'd be
+   nothing to read anyway. */
+.hero-card-back {
+  position: absolute;
+  left: 36mm;
+  top: 10mm;
+  width: 80mm;
+  height: 160mm;
+  background: #fff;
+  outline: 0.2mm solid #dedede;
+  outline-offset: -0.1mm;
+  transform: rotate(8deg);
+}
+
+/* Positioned absolutely within .hero-card-stack below, offset right of
+   the front cover so the cover overlaps its left side — lowered and
+   tilted slightly so it reads as sliding out from underneath rather
+   than sitting flush behind it. */
+.hero-card {
+  position: absolute;
+  left: 36mm;
+  top: 10mm;
+  width: 80mm;
+  height: 160mm;
+  background: #fff;
+  overflow: hidden;
+  outline: 0.2mm solid #dedede;
+  outline-offset: -0.1mm;
+  transform: rotate(4deg);
+}
+
+.hero-card-header,
+.hero-card-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 2mm;
+}
+
+.hero-card-header {
+  top: 0;
+  height: 12mm;
+  box-shadow: inset 0 -0.1mm 0 #dedede;
+}
+
+.hero-card-footer {
+  bottom: 0;
+  height: 8mm;
+  box-shadow: inset 0 0.1mm 0 #dedede;
+}
+
+.hero-card-punch {
+  position: absolute;
+  left: 4mm;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4mm;
+  height: 4mm;
+  border-radius: 50%;
+  background: var(--brand-green);
+  flex-shrink: 0;
+}
+
+/* Title/count stack against the header's right edge, clear of the punch —
+   margin-left derived the same way as the real card: punch-left +
+   punch-size + punch-gap - card-pad (4 + 4 + 2 - 2 = 8mm). */
+.hero-card-header-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  gap: 0.4mm;
+  margin-left: 8mm;
+}
+
+.hero-card-header-text,
+.hero-card-footer-text,
+.hero-card-lesson-count,
+.hero-card-number {
+  font-family: 'Barlow', sans-serif;
+  font-size: 2.4mm;
+  white-space: nowrap;
+}
+
+.hero-card-header-text {
+  max-width: 100%;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #666;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hero-card-lesson-count {
+  letter-spacing: 0.05em;
+  color: #999;
+  flex-shrink: 0;
+}
+
+.hero-card-footer-text {
+  letter-spacing: 0.08em;
+  color: #999;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.hero-card-number {
+  letter-spacing: 0.05em;
+  color: #999;
+  margin-left: auto;
+  padding-left: 2mm;
+}
+
+/* ── Card body wireframe ──────────────────────────────────────────
+   Placeholder content standing in for real blocks — not an attempt at
+   a specific lesson, just enough variety (text, a full-bleed image,
+   more text, a question-with-space-to-answer block) to read as a real
+   card layout. Loosely modelled on course-builder's own block types
+   (see BLOCK_TYPES in src/course-builder/js/block-types.js): Text,
+   Image, and Task/Reflection (the boxed, ruled "write your answer
+   here" type). All light grey — wireframe, not content. */
+.hero-card-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 12mm;
+  bottom: 8mm;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 4mm;
+  padding-top: 4mm;
+}
+
+/* Heading block — bolder and shorter than a body text line, same
+   "title" role as course-builder's own Heading type. */
+.hero-card-wire-heading {
+  flex-shrink: 0;
+  margin: 0 4mm;
+  height: 3mm;
+  width: 55%;
+  border-radius: 1mm;
+  background: #ebebeb;
+}
+
+.hero-card-wire-text {
+  padding: 0 4mm;
+  display: flex;
+  flex-direction: column;
+  gap: 2mm;
+}
+
+.hero-card-wire-line {
+  height: 2mm;
+  border-radius: 1mm;
+  background: #f2f2f2;
+}
+
+.hero-card-wire-line.is-short {
+  width: 60%;
+}
+
+/* Full-bleed, edge to edge — same "no padding, card's own overflow
+   clips it" treatment as .card-block-image in course-builder. */
+.hero-card-wire-image {
+  flex-shrink: 0;
+  height: 40mm;
+  background: #f8f8f8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-card-wire-image svg {
+  width: 12mm;
+  height: 12mm;
+  fill: none;
+  stroke: #e4e4e4;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Link (QR) block — real course-builder puts the QR square on the
+   left with title/description text filling the rest; mirrored here
+   (text left, QR wireframe right) purely as a stylistic choice for
+   this placeholder, per instruction. */
+.hero-card-wire-link {
+  flex-shrink: 0;
+  margin: 0 4mm;
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+}
+
+.hero-card-wire-link-text {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+}
+
+.hero-card-wire-qr {
+  flex-shrink: 0;
+  width: 24mm;
+  height: 24mm;
+  fill: #eee;
+}
+
+/* Boxed, like Task/Reflection — a question line, then blank ruled
+   space where a student would write their answer by hand (so those
+   lines are just rules, not filled bars like the text block above).
+   flex: 1 (rather than sizing to its own content) pushes it down to
+   the bottom of the card and lets it grow to fill whatever's left,
+   rather than leaving the lower part of the card blank. Bottom margin
+   keeps it off the footer's own top edge. */
+.hero-card-wire-task {
+  margin: 0 4mm 4mm;
+  flex: 1;
+  border: 0.25mm solid #eee;
+  border-radius: 2mm;
+  padding: 3mm;
+  display: flex;
+  flex-direction: column;
+  gap: 3mm;
+}
+
+.hero-card-wire-question {
+  flex-shrink: 0;
+  height: 2mm;
+  width: 70%;
+  border-radius: 1mm;
+  background: #ebebeb;
+}
+
+.hero-card-wire-answer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hero-card-wire-answer span {
+  display: block;
+  border-bottom: 0.2mm solid #f2f2f2;
+}
+
+/* ── Card + front cover stack ─────────────────────────────────────
+   The card sits behind, offset right; the front cover sits in front,
+   offset to the left over it — same idea as course-builder's own
+   #cover-front/#cover-front-mark/#cover-front-info/#cover-front-contact
+   (see renderCoverView() in src/course-builder/js/course-builder.js),
+   just laid out standalone rather than as part of the full back/spine/
+   front spread. Stack footprint (116mm) = the card's right edge (36mm
+   + 80mm) since the cover is flush with the stack's own left edge.
+   Extra height (180mm vs. the cover's 161mm) leaves room for the card's
+   own lower, tilted position below. */
+.hero-card-stack {
+  position: relative;
+  width: 116mm;
+  height: 180mm;
+}
+
+.hero-cover-front {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  width: 81mm;
+  height: 161mm;
+  background-color: #fff;
+  background-image: url("/images/site/pockit-course-sample-cover.jpg");
+  background-size: cover;
+  background-position: center;
+  outline: 0.2mm solid #dedede;
+  outline-offset: -0.1mm;
+  box-shadow: 0 2mm 3mm rgba(0, 0, 0, 0.08), 2mm 3mm 8mm rgba(0, 0, 0, 0.15);
+}
+
+/* Brand mark, top-right of the cover — same card-shaped (80:160)
+   rectangle as the nav's own product-link motif, echoing the Pockit
+   logo. Fixed at 10 grid units (40mm) tall, same as the real cover. */
+.hero-cover-front-mark {
+  position: absolute;
+  top: 4mm;
+  right: 4mm;
+  width: 20mm;
+  height: 40mm;
+  background: var(--brand-green);
+}
+
+/* Course code/title, to the mark's left — same top/height, a grid
+   unit's padding from the mark and from the cover's own left edge. */
+.hero-cover-front-info {
+  position: absolute;
+  top: 4mm;
+  left: 4mm;
+  width: 49mm;
+  height: 40mm;
+  box-sizing: border-box;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5mm;
+  padding: 2mm;
+}
+
+.hero-cover-front-code {
+  flex-shrink: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 2.4mm;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: #111;
+}
+
+.hero-cover-front-title {
+  flex: 1 1 auto;
+  overflow: hidden;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 3.2mm;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #333;
+}
+
+/* Author name/role — pinned to the info box's own bottom edge via
+   margin-top: auto, same as #cover-front-person on the real cover: the
+   title above still owns flex: 1 and would otherwise grow to fill this
+   space, but the auto margin claims free space ahead of flex-grow, so
+   the title settles to its own size and this sits under it. */
+.hero-cover-front-person {
+  margin-top: auto;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3mm;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.hero-cover-front-person-name {
+  font-size: 2.2mm;
+  font-weight: 600;
+  color: #333;
+}
+
+.hero-cover-front-person-role {
+  font-size: 1.9mm;
+  font-weight: 400;
+  color: #666;
+}
+
+/* Blank prompt for the owner's handwritten name/contact details, bottom
+   of the cover — same grid-unit padding as the mark/info above. */
+.hero-cover-front-contact {
+  position: absolute;
+  left: 4mm;
+  right: 4mm;
+  bottom: 4mm;
+  height: 12mm;
+  box-sizing: border-box;
+  background: #fff;
+  padding: 1mm;
+  /* Without its own font-size, this block's line box uses the inherited
+     (much larger) ambient font-size for its strut, pushing the span's
+     text down well past the padding alone — collapse that strut to
+     nothing so the padding is the only gap above the text. */
+  font-size: 0;
+}
+
+.hero-cover-front-contact span {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 2mm;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: #888;
+}
+.hp-product-visual {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-start;
+  justify-content: flex-start;
+  margin-bottom: 24px;
+}
+
+.hp-product-visual--course .hero-card-stack {
+  width: 91mm;
+  height: 161mm;
+}
+
+.hp-product-visual--course .hero-card-back,
+.hp-product-visual--course .hero-card {
+  top: 0;
+  transform: none;
+}
+
+.hp-product-visual--course .hero-card-back {
+  left: 10mm;
+}
+
+.hp-product-visual--course .hero-card {
+  left: 8mm;
+}
+
+/* .hero-cover-front is itself position: absolute (see the "Hero card"
+   block above), so it needs this positioned ancestor sized to match
+   it — otherwise, with no in-flow content of its own, it would
+   collapse to zero height and the panel below would sit where the
+   cover should be. */
+/* Right-aligned within its column (align-self, not justify-content —
+   this box's own fixed 81mm width is narrower than the column, and
+   it's the column's cross-axis position that needs moving) so its
+   right edge lines up with Contact in the nav above, instead of
+   trailing short of it like a left-anchored fixed-width box would. */
+.hp-product-visual--book {
+  position: relative;
+  align-self: flex-end;
+  width: 81mm;
+  height: 161mm;
+}
+
+.hp-product-visual--book .hero-cover-front {
+  background-image: url("/images/site/book-bg01.jpg");
+}
+
+/* Book's own info order is title-then-subtitle rather than
+   Course's code-then-title, so the shared .hero-cover-front-title
+   needs its flex-grow off here (it would otherwise still claim the
+   free space above the author credit, pushing the subtitle away from
+   the title it belongs to) and the reused .hero-cover-front-code
+   becomes an italic subtitle line instead of a code label. */
+/* Tighter than Course's own 1.5mm gap — Book's title/subtitle pair
+   reads better close together than spaced like a code/title pair. */
+.hp-product-visual--book .hero-cover-front-info {
+  gap: 0.5mm;
+}
+
+.hp-product-visual--book .hero-cover-front-title {
+  flex: 0 1 auto;
+  font-size: 4mm;
+}
+
+.hp-product-visual--book .hero-cover-front-code {
+  font-style: italic;
+  font-size: 3.5mm;
+  letter-spacing: -0.05em;
+}
+
+/* 88mm — 10% wider than Course/Book's own 80mm, matching the real
+   Note product's own proportions rather than the site's usual 80:160 card ratio. */
+.hp-product-note {
+  position: relative;
+  overflow: hidden;
+  width: 88mm;
+  height: 160mm;
+  /* Slightly darker than the site's usual --brand-green — the grain
+     overlay's own opacity (see .hp-product-note-grain) lightens the
+     cover a touch, so this compensates rather than sharing the same
+     value everything else on the site uses. */
+  background: #00a422;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+}
+
+/* Faint procedural grain (see the feTurbulence filter beside this div
+   in the njk) so the flat green reads as textured card stock rather
+   than a plain colour swatch. Plain opacity, not a blend mode — this
+   green's own R/G/B channels sit close to 0 or 1 (not mid-grey), and
+   overlay/soft-light et al only really perturb colours near 0.5, so
+   they left this almost untouched regardless of opacity. Ordinary
+   alpha compositing darkens/lightens reliably no matter the base
+   colour's own channel values. */
+.hp-product-note-grain {
+  position: absolute;
+  inset: 0;
+  filter: url(#hp-note-grain);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* A small notch cut from the cover's top-right corner, as if the
+   card stock behind the cover shows through — flush with both the
+   top and right edges so no cover colour borders it on those sides. */
+.hp-product-note-notch {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 8mm;
+  height: 4mm;
+  background: #f4efe3;
+  box-shadow: inset 2px -2px 3px rgba(0, 0, 0, 0.12);
+}
+
+/* A second cut-out, like an elastic closure tab, down the right edge. */
+.hp-product-note-elastic {
+  position: absolute;
+  top: 20mm;
+  right: 2mm;
+  width: 4mm;
+  height: 8mm;
+  background: #f4efe3;
+  box-shadow: inset 2px -2px 3px rgba(0, 0, 0, 0.12);
+}
+
+/* Three lines reading "PK" / "OI" / "CT" — split down two columns
+   they spell POC / KIT. Sized to the elastic cut-out's own height so
+   the two sit level with each other. */
+.hp-product-note-mark {
+  position: absolute;
+  top: 20.4mm;
+  right: 6mm;
+  height: 8mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+  padding-right: 1mm;
+  font-family: 'Source Code Pro', monospace;
+  font-weight: 700;
+  color: #111;
+  font-size: 3mm;
+  line-height: 0.85;
+  letter-spacing: 0.05em;
+}
+
+/* A faint vertical margin rule, like a ruled notebook page. */
+.hp-product-note::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 8mm;
+  width: 2px;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* Triple the left margin of the reused "Name / Contact" box (see
+   .hero-cover-front-contact, shared with Course's own cover) — just
+   this side, just on Note, not its inside padding or Course's own
+   copy of the same box. */
+.hp-product-note .hero-cover-front-contact {
+  left: 12mm;
+}
