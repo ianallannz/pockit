@@ -57,17 +57,33 @@ function freeRows(card, params) {
 // Only what a card needs: paragraphs, "-"/numbered bullets, bold and
 // italic. Source is escaped first, so the emphasis markers are the only
 // markup that survives. Pure — no hook needed, unlike everything below.
-function escapeHtml(text) {
+// escapeHtml/renderInline are also exported for the book-builder, which
+// renders ATX headings itself (this renderer stays heading-free so card
+// text keeps its long-standing literal-`#` behaviour).
+export function escapeHtml(text) {
   return String(text).replace(/[&<>"']/g, ch =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 }
 
-function renderInline(text) {
-  return text
+export function renderInline(text) {
+  // Backslash escapes (CommonMark): \ + ASCII punctuation renders as the
+  // literal character. Swapped out before emphasis runs, so `\*` neither
+  // opens emphasis nor leaks its backslash — and `2\.` stays a plain "2."
+  // opener (block detection already treats it as a paragraph, since the
+  // list patterns need a literal `.`). Restored after, so the characters
+  // come back exactly as escapeHtml() left them (entities stay entities).
+  const escapes = [];
+  const unescaped = String(text).replace(/\\([!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~])/g, (match, ch) => {
+    escapes.push(ch);
+    return `\0${escapes.length - 1}\0`;
+  });
+  const rendered = unescaped
+    .replace(/\^([^^\n]+)\^/g, '<sup>$1</sup>')
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/__(.+?)__/g, '<strong>$1</strong>')
     .replace(/\*([^*\n]+)\*/g, '<em>$1</em>')
     .replace(/_([^_\n]+)_/g, '<em>$1</em>');
+  return rendered.replace(/\0(\d+)\0/g, (_, i) => escapes[Number(i)]);
 }
 
 export function renderMarkdown(source) {

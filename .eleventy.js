@@ -134,6 +134,7 @@ eleventyConfig.addFilter("log", value => {
   eleventyConfig.addPassthroughCopy({ "src/docs": "docs" });
   eleventyConfig.addPassthroughCopy({ "src/note": "note" });
   eleventyConfig.addPassthroughCopy({ "src/course-builder": "course-builder" });
+  eleventyConfig.addPassthroughCopy({ "src/book-builder": "book-builder" });
   eleventyConfig.addPassthroughCopy({ "src/note-builder": "note-builder" });
   // card-format.js lives here so the same file can be imported by this Node
   // build (via a plain node_modules-resolved `import ... from 'js-yaml'`)

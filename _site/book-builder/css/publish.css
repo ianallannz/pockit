@@ -1,0 +1,137 @@
+/* ── Publish (PDF composer) ─────────────────────────────────
+   Book target, perfect binding: every paginated page as its own single
+   sheet at the book's exact trim size (plus bleed, when set). Book target,
+   saddle stitch: one sheet per spread at double trim width, in imposition
+   order (see saddleImposition()). Cover target (perfect only): one sheet
+   at the flat cover size, as designed minus spine fold lines and outer
+   outline. Neither book mode prints the on-screen page outline.
+   Populated into #publish-root just before printing (see
+   buildPublishPages()/buildPublishCoverPage(), hooked to the Publish
+   button and window's beforeprint). The @page sheet size itself is set
+   from JS per book (#publish-page-css) since trim varies; this file only
+   hides the editing UI and lays out each sheet.
+
+   book-style.css applies here too (it has no `media` attribute, so it's
+   already in effect for print) — that's what makes a cloned frame look
+   exactly like its on-screen original with no duplicated styling here.
+   Deliberately plain block flow + break-after:page rather than absolute
+   positioning over a visibility:hidden copy (see course-builder's own
+   print.css for why) — hide the chrome with display:none and leave
+   #publish-root as plain in-flow content. */
+
+body {
+  display: block;
+  height: auto;
+  overflow: visible;
+}
+
+#sidebar,
+#book-source-pane,
+#book-split,
+#book-empty,
+#cover-view,
+#profile-btn,
+#profile-panel-backdrop,
+#profile-panel,
+#add-book-dialog-backdrop,
+#add-book-dialog,
+#confirm-dialog-backdrop,
+#confirm-dialog {
+  display: none;
+}
+
+/* Screen-only offset past the fixed source pane (set inline — see
+   layoutSourcePane() — hence !important) and scrolling: neither applies
+   once #publish-root is the only thing left inside. */
+#workspace {
+  display: block;
+  padding: 0;
+  margin-left: 0 !important;
+  min-height: 0;
+  overflow: visible;
+}
+
+#publish-root { display: block; }
+
+.publish-cover-page {
+  position: relative;
+  overflow: hidden;
+  break-after: page;
+  break-inside: avoid;
+}
+
+.publish-cover-page:last-child { break-after: auto; }
+
+/* Cover: the flat spread prints as designed, minus the designer-only
+   framing — no outer outline/shadow around the spread, no dashed fold
+   lines down the spine sides, no panel placeholders or text editing
+   chrome. (Course-builder keeps its fold lines; book covers print without
+   them.) Saddle stitch drops the spine panel in JS (back + front only),
+   so there is nothing further to hide here. */
+.publish-cover-page #cover-spread {
+  border: none !important;
+  box-shadow: none !important;
+}
+.publish-cover-page #cover-back {
+  border-right: none !important;
+}
+.publish-cover-page #cover-front {
+  border-left: none !important;
+}
+.publish-cover-page .cover-panel-label,
+.publish-cover-page .cover-text-align-btn,
+.publish-cover-page .cover-text-resize,
+.publish-cover-page .cover-text-editor {
+  display: none !important;
+}
+
+.publish-page,
+.publish-spread {
+  position: relative;
+  overflow: hidden;
+  break-after: page;
+  break-inside: avoid;
+  /* Body copy type, mirrored from #book-pages in book-style.css (the source
+     of truth — keep the two in sync): the flow clones inside each sheet
+     inherit their font from whatever ancestor they sit under, and under
+     #publish-root that would otherwise be the body's UI font rather than
+     the book's serif. */
+  font-size: 2.8mm;
+  line-height: 1.3;
+  color: #000;
+  font-family: 'Source Serif 4', Georgia, serif;
+}
+
+.publish-page:last-child,
+.publish-spread:last-child { break-after: auto; }
+
+/* The trim box, offset by bleed (and gutter, away from the spine) — geometry
+   set inline per sheet in buildPublishPages(). */
+.publish-box {
+  position: absolute;
+}
+
+/* No page outlines or shadows in the PDF — the border is set inline on
+   each frame (see buildFrame()/buildFrontFrame()), the shadow comes from
+   book-style.css; both need !important. The shadow matters most in saddle
+   mode, where the two frames meet mid-sheet and their inner shadows would
+   print as a line down the middle of every spread. */
+.publish-page .book-frame,
+.publish-spread .book-frame {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Browsers skip background colors/images by default when printing (the
+   print dialog's "Background graphics" toggle, off by default) — fine for
+   page chrome, but the dot grid is real content drawn as a background, so
+   it insists on printing regardless of that toggle. */
+.publish-page,
+.publish-page *,
+.publish-spread,
+.publish-spread *,
+.publish-cover-page,
+.publish-cover-page * {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
