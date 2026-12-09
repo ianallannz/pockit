@@ -5,6 +5,7 @@ import { DateTime } from "luxon";
 import slugify from "slugify";
 import { linkMetaMiddleware } from "./lib/link-meta.js";
 import { imageUploadMiddleware } from "./lib/image-upload.js";
+import { build as esbuild } from "esbuild";
 
 function getByPath(obj, keyPath) {
   return keyPath.split(".").reduce((acc, k) => acc && acc[k], obj);
@@ -128,6 +129,17 @@ eleventyConfig.addFilter("log", value => {
   });
 
   // Passthrough copies
+  // Marketing pages (home/about/course): scripts are bundled with esbuild into
+  // js/site/ (sources live in src/_site-js, which is never copied raw).
+  eleventyConfig.addWatchTarget("src/_site-js/");
+  eleventyConfig.on("eleventy.before", async ({ directories }) => {
+    await esbuild({
+      entryPoints: ["src/_site-js/main.js", "src/_site-js/about.js", "src/_site-js/course.js"],
+      bundle: true, minify: true, format: "iife", target: "es2020",
+      outdir: `${directories.output}js/site`, legalComments: "none",
+    });
+  });
+  eleventyConfig.addPassthroughCopy({ "src/fonts": "fonts" });
   eleventyConfig.addPassthroughCopy({ "src/images": "images" });
   eleventyConfig.addPassthroughCopy({ "src/css": "css" });
   eleventyConfig.addPassthroughCopy({ "src/js": "js" });

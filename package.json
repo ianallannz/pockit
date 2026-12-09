@@ -16,6 +16,7 @@
     "@11ty/eleventy": "^3.1.2",
     "@fontsource/commit-mono": "^5.2.5",
     "@supabase/supabase-js": "^2.112.4",
+    "gsap": "^3.15.1",
     "js-yaml": "^4.1.1",
     "luxon": "^3.7.2",
     "markdown-it": "^14.1.0",

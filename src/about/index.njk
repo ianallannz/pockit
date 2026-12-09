@@ -1,131 +1,115 @@
 ---
-layout: base.njk
+layout: site.njk
 title: "About Pockit"
 description: "Pockit started as one lecturer's fix for a distracted classroom. Here's the story, and what we're building toward."
+css: about
+js: about
 ---
 
-<section class="about-hero">
-  <div class="about-hero-photo"></div>
-
-  <div class="about-hero-inner">
-    <div class="about-hero-text">
-      <h1>Our lives are scrolling away.</h1>
+{# 1. OUR LIVES ARE SCROLLING AWAY: a blue sheet, the headline slides off down a staircase #}
+<section class="ab-hero" aria-labelledby="ab-h1">
+  <div class="ab-hero__art" aria-hidden="true">
+    <span class="ab-hero__disc"></span>
+    <span class="ab-hero__wedge" data-wedge></span>
+    <span class="ab-hero__bar"></span>
+    <figure class="ab-hero__ph"><img src="/images/site/about-bg01.jpg" width="1917" height="1147" alt=""></figure>
+  </div>
+  <div class="ab-hero__in">
+    <h1 id="ab-h1" class="ab-h1">
+      <span class="ab-h1__l" data-line>Our lives</span>
+      <span class="ab-h1__l" data-line>are scrolling</span>
+      <span class="ab-h1__l" data-line>away.</span>
+    </h1>
+    <div class="ab-hero__copy" data-hero-copy>
       <p>Be it work or pleasure or learning, we're up against needy attention-seeking business models with each new app we use.</p>
       <p>The digital solutions to address our smartphone addictions are not working.</p>
     </div>
   </div>
 </section>
 
-<section class="page-section page-section--alt">
-  <div class="page-section-inner page-section-inner--wide about-intro">
-    <h2><span class="h2-brand">Pockit</span> is a <span class="h2-strike">digital</span> wellbeing venture.</h2>
-    <p class="page-section-intro">Pockit is founded on an embarrassingly simple answer to device addiction: <strong>smartphone-sized publishing</strong>.</p>
+{# 2. THE DEFINITION #}
+<section class="ab-def" aria-labelledby="ab-def-h">
+  <div class="wrap ab-def__grid">
+    <h2 id="ab-def-h" class="ab-def__h">
+      <span class="ab-def__a"><span class="ab-def__brand">Pockit</span> is a</span>
+      <span class="ab-def__strike" data-strike><span>digital</span></span>
+      <span class="ab-def__b">wellbeing</span>
+      <span class="ab-def__c">venture.</span>
+    </h2>
+    <div class="ab-def__ans">
+      <span class="ab-def__motif" aria-hidden="true"></span>
+      <p>Pockit is founded on an embarrassingly simple answer to device addiction:</p>
+      <p class="ab-def__big">smartphone-sized publishing.</p>
+    </div>
+  </div>
+</section>
 
-    <div class="feature-grid">
-      <div class="feature-item">
-        <div class="feature-icon">
-          <svg viewBox="0 0 40 40" fill="none" stroke="#999" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="12" y="20" width="16" height="16" rx="2"/>
-            <line x1="16" y1="24" x2="24" y2="24" stroke="#ddd"/>
-            <path d="M20 16 L20 4" stroke="var(--brand-green)"/>
-            <path d="M14 10 L20 4 L26 10" stroke="var(--brand-green)"/>
-          </svg>
-        </div>
+{# 3. THE THREE IDEAS: a rising staircase #}
+<section class="ab-tri" aria-label="What we believe">
+  <div class="wrap">
+    <div class="ab-tri__grid">
+      <span class="ab-tri__rule" aria-hidden="true"></span>
+      <article class="ab-t ab-t--1" data-rise>
+        <svg class="ab-t__g" viewBox="0 0 120 120" aria-hidden="true"><rect x="22" y="62" width="76" height="52" fill="#27465E"/><rect x="52" y="30" width="16" height="40" fill="#C93219"/><path d="M60 2l30 36H30z" fill="#C93219"/></svg>
         <h3>Take time to look up</h3>
         <p>Pockit is here to give you breathing space to look up again, to let your mind wander, to sit with a problem, to reclaim your time from distraction.</p>
-      </div>
-
-      <div class="feature-item">
-        <div class="feature-icon">
-          <svg viewBox="0 0 40 40" fill="none" stroke="#999" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="9" y="5" width="18" height="30" rx="3"/>
-            <line x1="15" y1="9" x2="21" y2="9" stroke="#ddd"/>
-            <circle cx="18" cy="20" r="1.6" fill="var(--brand-green)" stroke="none"/>
-            <path d="M28 14 q4 6 0 12" stroke="var(--brand-green)"/>
-            <path d="M32 11 q8 9 0 18" stroke="var(--brand-green)"/>
-          </svg>
-        </div>
+      </article>
+      <article class="ab-t ab-t--2" data-rise>
+        <svg class="ab-t__g ab-t__g--wide" viewBox="0 0 136 120" aria-hidden="true"><rect x="14" y="8" width="44" height="104" fill="#16140F"/><rect x="24" y="18" width="24" height="12" fill="#F6F1E4"/><path d="M66 22a46 46 0 0 1 0 76h22a60 60 0 0 0 0-76z" fill="#C93219"/><path d="M96 4a70 70 0 0 1 0 112" fill="none" stroke="#27465E" stroke-width="12"/></svg>
         <h3>Smartphones as tools</h3>
         <p>When tools become services, and even worse, free services, their utility comes at the expense of needy engagement, interferring with our development.</p>
-      </div>
-
-      <div class="feature-item">
-        <div class="feature-icon">
-          <svg viewBox="0 0 40 40" fill="none" stroke="#999" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="6" y="8" width="20" height="26" rx="2"/>
-            <line x1="10" y1="15" x2="22" y2="15" stroke="#ddd"/>
-            <line x1="10" y1="20" x2="18" y2="20" stroke="#ddd"/>
-            <path d="M24 24 L34 14" stroke="var(--brand-green)"/>
-            <path d="M32 12 l3 3 -2 2 -3-3z" fill="var(--brand-green)" stroke="none"/>
-          </svg>
-        </div>
+      </article>
+      <article class="ab-t ab-t--3" data-rise>
+        <svg class="ab-t__g" viewBox="0 0 120 120" aria-hidden="true"><rect x="8" y="14" width="68" height="96" fill="#27465E"/><rect x="20" y="34" width="44" height="8" fill="#F6F1E4"/><rect x="20" y="52" width="30" height="8" fill="#F6F1E4"/><path d="M52 98l8 8L108 22 96 14z" fill="#16140F"/><path d="M52 98l8 8-14 6z" fill="#C93219"/></svg>
         <h3>Handwriting works</h3>
         <p>The act of handwriting, with all the fine motor skills your brain orchestrates, is better for thinking than typing and tapping. Pockit posits the smaller the better!</p>
-      </div>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="page-section page-section--alt">
-  <div class="origin-panel">
-    <div class="origin-photo">
-      <img src="/images/dalailama.png" alt="A hand holding a small paperback pocket edition book.">
-    </div>
-
-    <div class="origin-copy">
-      <div class="origin-copy-text">
-        <h2 class="origin-title">It works.</h2>
-
-        <ol class="origin-list">
-          <li>Find a little book in the campground.</li>
-          <li>Put it in your pocket instead of your phone.</li>
-          <li>...</li>
-          <li>Haul in craypots with a local.</li>
-        </ol>
-
-        <div class="origin-note">
-          <p class="origin-note-lead">That is the origin story.</p>
-        </div>
-      </div>
-
-      <div class="origin-copy-photo">
-        <img src="/images/founder-cray.jpg" alt="Ian holding a crayfish on the beach.">
-      </div>
-    </div>
+{# 4. THE ORIGIN STORY #}
+<section class="ab-origin" aria-labelledby="ab-origin-h">
+  <div class="wrap ab-origin__in">
+    <h2 id="ab-origin-h" class="ab-origin__h"><span>It</span><span>works.</span></h2>
+    <ol class="ab-path" data-path>
+      <li class="ab-path__s"><i aria-hidden="true"></i><span>Find a little book in the campground.</span></li>
+      <li class="ab-path__s"><i aria-hidden="true"></i><span>Put it in your pocket instead of your phone.</span></li>
+      <li class="ab-path__s ab-path__s--gap"><i aria-hidden="true"></i><span>&hellip;</span></li>
+      <li class="ab-path__s"><i aria-hidden="true"></i><span>Haul in craypots with a local.</span></li>
+    </ol>
+    <figure class="ab-origin__book"><img src="/images/site/dalailama.png" width="420" height="440" loading="lazy" alt="A hand holding a small paperback pocket edition book."></figure>
+    <figure class="ab-origin__cray"><img src="/images/site/founder-cray.jpg" width="221" height="461" loading="lazy" alt="Ian holding a crayfish on the beach."></figure>
+    <p class="ab-origin__end">That is the origin story.</p>
   </div>
 </section>
 
-<section class="page-section page-section--alt">
-  <div class="founder-panel">
-    <div class="founder-top">
-      <div class="founder-photo-col">
-        <img class="founder-photo" src="/images/ian-allan-profile.jpg" alt="Ian Allan">
-      </div>
-
-      <div class="founder-text">
-        <div class="founder-label-row">
-          <p class="founder-label">Founder</p>
-          <a href="http://ianallannz.github.io" target="_blank" rel="noopener" class="founder-link">ianallannz.github.io</a>
-        </div>
-        <h2>Ian Allan</h2>
+{# 5. THE FOUNDER #}
+<section class="ab-founder" aria-labelledby="ab-f-h">
+  <div class="wrap">
+    <div class="ab-founder__top">
+      <figure class="ab-founder__ph"><span aria-hidden="true"></span><img src="/images/site/ian-allan-profile.jpg" width="786" height="786" loading="lazy" alt="Ian Allan"></figure>
+      <div class="ab-founder__tx">
+        <p class="mark"><span>Founder</span></p>
+        <h2 id="ab-f-h" class="ab-founder__h"><span>Ian</span><span>Allan</span></h2>
         <p>Ian is an <strong>ethical technologist</strong> who has specialised in solving problems in under-served markets. He is also a trusted adult educator, <strong>experiential learning designer</strong>, and <strong>vocational skills advocate</strong>.</p>
+        <a class="textlink" href="http://ianallannz.github.io" target="_blank" rel="noopener">ianallannz.github.io &nearr;</a>
       </div>
     </div>
-
-    <div class="founder-video">
-      <div class="founder-video-frame">
-        <iframe src="https://www.youtube.com/embed/SRb4q9XT_50?si=3otKJjGwAoEtZo1p" title="Ian Allan — Pockit founder" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <figure class="ab-video">
+      <div class="ab-video__frame">
+        <iframe src="https://www.youtube.com/embed/SRb4q9XT_50?si=3otKJjGwAoEtZo1p" title="Ian Allan, Pockit founder" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
       </div>
-      <p class="founder-video-caption">The original pitch, as vital as ever five years on.</p>
-    </div>
+      <figcaption>The original pitch, as vital as ever five years on.</figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="cta-band">
-  <div class="cta-band-inner">
-    <h2>Got a question, or just want to say hello?</h2>
-    <div class="hero-cta-row">
-      <a class="hero-cta" href="#modal-contact" data-modal-open="modal-contact">Get in touch</a>
-    </div>
+{# 6. HELLO #}
+<section class="ab-hello" aria-labelledby="ab-hello-h">
+  <span class="ab-hello__wedge" aria-hidden="true"></span>
+  <div class="wrap ab-hello__in">
+    <h2 id="ab-hello-h" class="ab-hello__h"><span>Got a question,</span><span>or just want</span><span>to say hello?</span></h2>
+    <p><a class="btn btn--go btn--cream" href="#modal-contact" data-modal-open><span class="btn__t roll" data-t="Get in touch"><span>Get in touch</span></span><span class="btn__ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></p>
   </div>
 </section>

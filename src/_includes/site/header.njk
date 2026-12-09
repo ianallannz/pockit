@@ -1,0 +1,19 @@
+<header class="nav">
+  <div class="nav__in">
+    <a class="nav__logo" href="/" aria-label="Pockit home"><img src="/images/site/pockit-logo.png" alt="" width="34" height="32"></a>
+    <nav class="nav__menu" id="menu" aria-label="Main">
+      <ul class="nav__l">
+        <li><a class="roll-link" href="/course/"{% if page.url == "/course/" %} aria-current="page"{% endif %}><span class="roll" data-t="Course"><span>Course</span></span></a></li>
+        <li><span class="nav__soon" title="Full reveal coming soon">Note<span class="ast">*</span></span></li>
+        <li><span class="nav__soon" title="Full reveal coming soon">Book<span class="ast">*</span></span></li>
+        <li><span class="nav__fn">* Full reveal coming soon</span></li>
+      </ul>
+      <ul class="nav__r">
+        <li><a class="roll-link nav__qr" href="{{ site.liveBase }}/qr/" aria-label="QR scanner"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" fill-rule="evenodd"><path d="M2 2h7v7H2zM4 4h3v3H4zM15 2h7v7h-7zM17 4h3v3h-3zM2 15h7v7H2zM4 17h3v3H4zM11 4h2v2h-2zM14 3h2v2h-2zM11 8h2v2h-2zM13 11h2v2h-2zM17 12h2v2h-2zM20 14h2v2h-2zM11 16h2v2h-2zM15 18h2v2h-2zM19 19h2v2h-2zM12 19h2v2h-2z"/></svg></a></li>
+        <li><a class="roll-link" href="/about/"{% if page.url == "/about/" %} aria-current="page"{% endif %}><span class="roll" data-t="About"><span>About</span></span></a></li>
+        <li><a class="roll-link" href="#modal-contact" data-modal-open><span class="roll" data-t="Contact"><span>Contact</span></span></a></li>
+      </ul>
+    </nav>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu"><span class="nav__tl">Menu</span><span class="nav__bars" aria-hidden="true"><i></i><i></i></span></button>
+  </div>
+</header>
