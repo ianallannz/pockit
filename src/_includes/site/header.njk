@@ -4,7 +4,7 @@
     <nav class="nav__menu" id="menu" aria-label="Main">
       <ul class="nav__l">
         <li><a class="roll-link" href="/course/"{% if page.url == "/course/" %} aria-current="page"{% endif %}><span class="roll" data-t="Course"><span>Course</span></span></a></li>
-        <li><span class="nav__soon" title="Full reveal coming soon">Note<span class="ast">*</span></span></li>
+        <li><a class="roll-link" href="/note/"{% if page.url == "/note/" %} aria-current="page"{% endif %}><span class="roll" data-t="Note"><span>Note</span></span></a></li>
         <li><span class="nav__soon" title="Full reveal coming soon">Book<span class="ast">*</span></span></li>
         <li><span class="nav__fn">* Full reveal coming soon</span></li>
       </ul>

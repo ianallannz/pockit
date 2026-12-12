@@ -134,7 +134,7 @@ eleventyConfig.addFilter("log", value => {
   eleventyConfig.addWatchTarget("src/_site-js/");
   eleventyConfig.on("eleventy.before", async ({ directories }) => {
     await esbuild({
-      entryPoints: ["src/_site-js/main.js", "src/_site-js/about.js", "src/_site-js/course.js"],
+      entryPoints: ["src/_site-js/main.js", "src/_site-js/about.js", "src/_site-js/course.js", "src/_site-js/note.js", "src/_site-js/qr.js"],
       bundle: true, minify: true, format: "iife", target: "es2020",
       outdir: `${directories.output}js/site`, legalComments: "none",
     });

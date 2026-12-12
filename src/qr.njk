@@ -1,163 +1,46 @@
 ---
-layout: base.njk
-title: "Scan a QR code — Pockit"
+layout: site.njk
+title: "Scan a QR code | Pockit"
 description: "Point your camera at a QR code to go straight to the link."
+css: qr
+js: qr
 eleventyExcludeFromCollections: true
 ---
-<style>
-  /* Scanner content only — the nav/footer come from layouts/base.njk.
-     Marketing-site language: light background, Sora, flat brand-green CTA
-     that inverts on hover. The camera view itself stays black. */
-  body.qr { background: #F4F4F4; }
-  .qr-scanner {
-    /* Same dotted grid as the /course hero (see .hero in
-       src/css/custom.css): #FAFAFA base, #e5e5e5 dots on a 24px grid.
-       Full-bleed — the inner wrapper below holds the content width. */
-    background-color: #FAFAFA;
-    background-image: radial-gradient(circle, #e5e5e5 1.2px, transparent 1.2px);
-    background-size: 24px 24px;
-    /* min- (not fixed) height, so small screens can still grow past it. */
-    min-height: 80vh;
-    padding: 28px 16px 8px;
-    /* Vertically centre the content block within the 80vh. */
-    display: flex; align-items: center; justify-content: center;
-  }
-  .qr-scanner-inner {
-    /* Same content width as the rest of the marketing site. */
-    max-width: 1100px; width: 100%; margin: 0 auto;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
-    align-items: center;
-  }
-  /* Same text treatment as the /course hero (.hero-text): left-aligned
-     column, 36px heading, 1.1em subhead capped at 460px, white text
-     outline so both stay legible over the dot grid. */
-  .qr-intro {
-    display: flex; flex-direction: column; align-items: flex-start;
-    text-align: left; gap: 14px;
-    text-shadow:
-      -1px -1px 0 #fff,
-       1px -1px 0 #fff,
-      -1px  1px 0 #fff,
-       1px  1px 0 #fff;
-  }
-  .qr-intro h1 { font-size: 36px; margin: 0; color: #111; }
-  .qr-intro p { margin: 0; font-size: 1.1em; line-height: 1.4; color: #333;
-    max-width: 460px; }
-  .qr-camera {
-    display: flex; flex-direction: column; align-items: stretch;
-  }
-  /* Status left, Mirror right on one row below the camera. */
-  .qr-camera-row {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 12px; width: 100%; max-width: 520px;
-  }
-  /* No vertical margin here: the row's own centering would count it as
-     part of the text's height and push the button down to match. */
-  .qr-camera-row #status { flex: 1; min-width: 0; margin: 0; text-align: left; }
-  .qr-camera-row #mirrorBtn { flex-shrink: 0; }
-  #viewfinder {
-    position: relative; width: 100%; max-width: 520px; aspect-ratio: 1;
-    margin: 16px 0; border-radius: 12px; overflow: hidden; background: #000;
-    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 5px 0 rgba(0, 0, 0, 0.08);
-  }
-  /* Camera-off placeholder: same footprint as the viewfinder, light box
-     outline with the same corner marks inside, so the space reads as
-     "camera goes here" before Start is pressed. */
-  #camera-placeholder {
-    position: relative; width: 100%; max-width: 520px; aspect-ratio: 1;
-    margin: 16px 0; border-radius: 12px; border: 2px solid #ddd;
-    background: rgba(255,255,255,0.5);
-  }
-  #camera-placeholder[hidden] { display: none; }
-  /* Grey corners here (not brand green) — the camera isn't live yet. */
-  #camera-placeholder .corner { border-color: #bbb; }
-  @media (max-width: 700px) {
-    .qr-scanner-inner { grid-template-columns: 1fr; gap: 8px; }
-    #viewfinder { margin: 8px auto; }
-  }
-  #viewfinder video {
-    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  }
-  /* Mirrored preview — visual only, detection reads the raw stream either
-     way. Auto-applied for front cameras (see below); the toggle covers
-     anything the browser misreports. */
-  #viewfinder video.is-mirrored { transform: scaleX(-1); }
-  #mirrorBtn[hidden] { display: none; }
-  #mirrorBtn {
-    margin: 0 0 4px; padding: 6px 12px; font-size: 12px;
-    font-family: inherit; color: #666; background: transparent;
-    border: 1px solid #ccc; border-radius: 999px; cursor: pointer;
-  }
-  #mirrorBtn:hover { border-color: var(--brand-green); color: #111; }
-  #mirrorBtn.is-on { color: var(--brand-green); border-color: var(--brand-green); }
-  /* Corner marks only — no full box, so the camera view stays clear.
-     Shared by the live viewfinder and the camera-off placeholder. */
-  #viewfinder .corner, #camera-placeholder .corner {
-    position: absolute; width: 36px; height: 36px;
-    border: 3px solid var(--brand-green); }
-  #viewfinder .tl, #camera-placeholder .tl { top: 14px; left: 14px; border-right: none; border-bottom: none; }
-  #viewfinder .tr, #camera-placeholder .tr { top: 14px; right: 14px; border-left: none; border-bottom: none; }
-  #viewfinder .bl, #camera-placeholder .bl { bottom: 14px; left: 14px; border-right: none; border-top: none; }
-  #viewfinder .br, #camera-placeholder .br { bottom: 14px; right: 14px; border-left: none; border-top: none; }
-  /* Same button language as the marketing .hero-cta: flat green, soft
-     shadow, transparent border reserved so hover inverts without shifting
-     size. Taller touch target for a camera-retry button. */
-  #startBtn {
-    margin: 8px 0; min-height: 48px; padding: 0 28px;
-    font-size: 14px; font-weight: 600; letter-spacing: 0.04em;
-    font-family: inherit; color: #fff; background: var(--brand-green);
-    border: 1px solid transparent; border-radius: 6px;
-    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 5px 0 rgba(0, 0, 0, 0.08);
-    cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s;
-  }
-  #startBtn:hover { background: #fff; color: #111; border-color: var(--brand-green); }
-  #startBtn:disabled { opacity: 0.5; cursor: default; }
-  #startBtn[hidden] { display: none; }
-  /* Stop swaps in for Start while the camera runs — the outline treatment
-     from the marketing button hover state: white fill, green outline. */
-  #stopBtn {
-    margin: 8px 0; min-height: 48px; padding: 0 28px;
-    font-size: 14px; font-weight: 600; letter-spacing: 0.04em;
-    font-family: inherit; color: #111; background: #fff;
-    border: 1px solid var(--brand-green); border-radius: 6px;
-    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 5px 0 rgba(0, 0, 0, 0.08);
-    cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s;
-  }
-  #stopBtn:hover { background: var(--brand-green); color: #fff; }
-  #stopBtn[hidden] { display: none; }
-  #status { min-height: 24px; margin: 4px 0 24px; font-size: 13px;
-    color: #666; }
-  #status.is-error { color: #b00020; }
-</style>
-<main class="qr-scanner">
+<section class="qr" aria-labelledby="qr-h1">
   <!-- Point-and-go QR reader: uses the device camera, and the moment a QR
-       code holding a link is recognised it navigates straight there — no
+       code holding a link is recognised it navigates straight there, no
        tap-to-open step. Native BarcodeDetector where available (Chrome,
-       Edge, recent Safari); jsQR fallback elsewhere. -->
-  <div class="qr-scanner-inner">
-    <div class="qr-intro">
-      <h1>Pockit Course Scanner</h1>
+       Edge, recent Safari); jsQR fallback elsewhere. The scanning script at
+       the foot of this file is unchanged; only the look moved to css/site/qr.css. -->
+  <div class="qr__in wrap">
+    <div class="qr__intro">
+      <span class="qr__rule" aria-hidden="true"><i></i></span>
+      <h1 id="qr-h1" class="qr__h1">Pockit Course Scanner</h1>
       <p>This QR code scanner allows you to <strong>scan the QR codes found in your Pockit Course</strong> to open the links directly on your laptop.</p>
-      <button id="startBtn" type="button">Start camera</button>
-      <button id="stopBtn" type="button" hidden>Stop camera</button>
+      <p class="qr__btns">
+        <button id="startBtn" class="btn" type="button"><span class="btn__t roll" data-t="Start camera"><span>Start camera</span></span></button>
+        <button id="stopBtn" class="btn btn--cream qr__stop" type="button" hidden><span class="btn__t roll" data-t="Stop camera"><span>Stop camera</span></span></button>
+      </p>
     </div>
-    <div class="qr-camera">
-    <div id="viewfinder" hidden>
-      <video id="video" playsinline muted></video>
-      <span class="corner tl"></span><span class="corner tr"></span>
-      <span class="corner bl"></span><span class="corner br"></span>
-    </div>
-    <div id="camera-placeholder" aria-hidden="true">
-      <span class="corner tl"></span><span class="corner tr"></span>
-      <span class="corner bl"></span><span class="corner br"></span>
-    </div>
+    <div class="qr__camera">
+      <div class="qr__frame">
+        <div id="viewfinder" hidden>
+          <video id="video" playsinline muted></video>
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <span class="corner bl"></span><span class="corner br"></span>
+        </div>
+        <div id="camera-placeholder" aria-hidden="true">
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <span class="corner bl"></span><span class="corner br"></span>
+        </div>
+      </div>
       <div class="qr-camera-row">
-        <p id="status"></p>
+        <p id="status" role="status" aria-live="polite"></p>
         <button id="mirrorBtn" type="button" hidden>Mirror</button>
       </div>
     </div>
   </div>
-</main>
+</section>
 <script>
   const video = document.getElementById('video');
   const startBtn = document.getElementById('startBtn');

@@ -349,3 +349,7 @@ html:not(.motion) .cut__tag,html:not(.motion) .sheet__hit{display:none}
 /* contact form status line (error text from the fetch submit) */
 .modal__status{margin:12px 0 0;font-size:14px;color:var(--red);min-height:1em}
 .modal__status:empty{display:none}
+
+/* Note is a real page now, but its ready-made notebooks are still "coming soon", so the asterisk stays beside the link */
+.nav__l a .ast{font:400 12px/1 var(--mono);letter-spacing:.02em;vertical-align:baseline;opacity:1;color:#5f5b52;margin-left:.2em}
+.foot__links li>.ast{font:400 13px/1 var(--sans);vertical-align:.9em;margin-left:.15em;opacity:1;color:inherit}
