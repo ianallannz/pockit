@@ -1,0 +1,137 @@
+---
+layout: site.njk
+title: "Pockit Book"
+description: "Smartphone-sized books, proper ones. The first titles, public-domain reads by Thomas à Kempis, E. M. Forster, Evgenii Zamiatin, Fyodor Dostoyevsky and Inazo Nitobé, are coming soon."
+css: book
+js: book
+permalink: /book/
+---
+{#- The titles, their covers, quotes and colours all come from src/_data/books.js. #}
+{% from "site/book-cover.njk" import cover %}
+{# 1. HERO: an isometric row of the first Books on a shelf, a phone standing behind them. Built from books.js by src/_lib/iso/stack.mjs. #}
+<section class="bk-hero" aria-labelledby="bk-h1" data-hero>
+  <div class="bk-hero__pin">
+    <div class="bk-hero__txt">
+      <p class="bk-hero__top"><span>&nbsp;</span></p>
+      <h1 id="bk-h1" class="bk-h1"><span>Smartphone<span class="bk-sr">-</span></span><span>sized</span><span>books</span></h1>
+      <p class="bk-hero__sub">The printing houses said it couldn't be done. But the first titles are on their way.</p>
+      <p class="bk-hero__cta">
+        <a class="btn btn--cream btn--go" href="#six"><span class="btn__t roll" data-t="Browse the first titles"><span>Browse the first titles</span></span><span class="btn__ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      </p>
+    </div>
+    <div class="bk-colwrap" data-stack>
+      <span class="bk-sun" aria-hidden="true"></span><span class="bk-arch" aria-hidden="true"></span>
+      {{ stack.svg | safe }}
+      <span class="bk-cur" aria-hidden="true"><span class="bk-cur__ar"><svg viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></svg></span><span class="bk-cur__t"><b></b><i></i></span></span>
+    </div>
+    <p class="bk-hero__band"><span>Clutchable</span><span>Sessionable</span><span>Provocative</span></p>
+  </div>
+</section>
+
+{# 2. THE SIZE #}
+<section class="bk-size" aria-labelledby="bk-size-h">
+  <div class="wrap bk-size__in">
+    <div class="bk-size__tx">
+      <h2 id="bk-size-h" class="bk-h2">Put one where your phone normally goes.</h2>
+      <p class="bk-lead">The smartphone-sized <span class="bk-lead__hl">Pockit Book</span> gets clutched at like your phone, only now you won't waste those idle minutes.</p>
+      <p class="bk-body">It's the analog to your digital addiction. The feeling remains, but the difference is something else.</p>
+    </div>
+    <figure class="bk-scale" data-scale>
+      <div class="bk-pk" aria-hidden="true">
+        <svg class="bk-pk__bg" viewBox="0 0 600 860" focusable="false">
+          <circle class="bk-pk__sweep" cx="-200" cy="330" r="165" fill="#c9301f"/>
+          <polygon points="0,800 600,400 600,418 0,818" fill="#16140f"/>
+          <polygon points="14,52 340,552 328,570 2,70" fill="#c9301f"/>
+          <polygon class="bk-pk__rim" points="72,512 528,568 540,600 60,540" fill="#c9301f"/>
+          <text transform="translate(446 478) rotate(-33.7)" class="bk-pk__t bk-pk__t--out">Phone out</text>
+          <text transform="translate(44 40) rotate(57)" class="bk-pk__t bk-pk__t--in">Book in</text>
+        </svg>
+        <div class="bk-pk__it bk-pk__it--ph"><div class="pkp">
+          <div class="pkp__screen">
+            <div class="pkp__bar"><span>9:41</span><i></i><b>99+</b></div>
+            <div class="pkp__panel">
+              <p class="pkp__h">Believe<i></i></p>
+              <p class="pkp__l">Our future creative leaders will be those who don't view the world through <span>this screen.</span></p>
+            </div>
+          </div>
+        </div></div>
+        <div class="bk-pk__it bk-pk__it--bk"><div class="bk-pk__cv" style="--wrap:url({{ books[1].cover }});--wmm:{{ books[1].wrapMm }}"></div></div>
+        <svg class="bk-pk__fg" viewBox="0 0 600 860" focusable="false">
+          <g class="bk-pk__pocket"><polygon points="60,540 540,600 540,790 300,850 60,790" fill="#16140f"/></g>
+        </svg>
+      </div>
+      <span class="bk-cur bk-pk__cur" aria-hidden="true"><span class="bk-cur__ar"><svg viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4 3.5v4.5h4.5"/></svg></span><span class="bk-cur__t"><b>Feel it again</b></span></span>
+      <figcaption>A Pockit Book is the same size as an iPhone Pro Max or Samsung Galaxy Ultra.</figcaption>
+    </figure>
+  </div>
+</section>
+
+
+{# 4. THE SIX #}
+<section class="bk-six" id="six" aria-labelledby="bk-six-h">
+  <div class="wrap bk-six__head">
+    <h2 id="bk-six-h" class="bk-h2">The first provocations</h2>
+  </div>
+  <div class="wrap">
+    <ol class="bk-idx" aria-label="The first Pockit Books">
+      {% for b in books %}<li style="--bg:{{ b.bg }};--ink:{{ b.ink }};--a1:{{ b.a1 }}"><a href="#{{ b.slug }}" aria-label="{{ b.title }}, {{ b.sub }}, {{ b.author }}"><b class="bk-idx__n" aria-hidden="true">{{ b.n }}</b><span class="bk-idx__t">{{ b.title }}</span><span class="bk-idx__m">{{ b.author }}<i>{{ b.sub }}</i><em>Readability {{ b.readabilityText }}/10 &middot; {{ b.readabilityLabel }}</em></span></a></li>{% endfor %}
+    </ol>
+  </div>
+
+  {% for b in books %}
+  <article class="bs bs--{{ loop.index }}" id="{{ b.slug }}" style="--bg:{{ b.bg }};--ink:{{ b.ink }};--a1:{{ b.a1 }};--a2:{{ b.a2 }}" aria-labelledby="h-{{ b.slug }}" data-stage>
+    <span class="bs__deco bs__deco--a" aria-hidden="true"></span>
+    <span class="bs__deco bs__deco--b" aria-hidden="true"></span>
+    <span class="bs__word" aria-hidden="true">{{ b.title if b.n == 3 else b.n }}</span>
+    <div class="wrap bs__in">
+      <div class="bs__vis">
+        <div class="bs__poster" style="--art:url({{ b.poster }})" aria-hidden="true" data-par="-1"></div>
+      </div>
+      <div class="bs__tx">
+        <h3 id="h-{{ b.slug }}" class="bs__h">{{ b.title }}{% if b.sub and b.n != 3 %}<small>{{ b.sub }}</small>{% endif %}</h3>
+        <p class="bs__by">{{ b.author }}</p>
+        <p class="bs__line">{{ b.line }}</p>
+        <p class="bs__hook">{{ b.hook }}</p>
+        <blockquote class="bs__q"><p>{{ b.quote.text }}</p><footer>{{ b.quote.src }}</footer></blockquote>
+        <div class="bs__thumbs" role="group" aria-label="Covers of {{ b.title }}, {{ b.sub }}" style="--wrap:url({{ b.cover }});--wmm:{{ b.wrapMm }}">
+          <button type="button" class="bs__thumb bs__thumb--front" data-lb="front" data-title="{{ b.title }}{% if b.sub and b.n != 3 %}, {{ b.sub }}{% endif %}" aria-label="Enlarge the front cover of {{ b.title }}"></button>
+          <button type="button" class="bs__thumb bs__thumb--back" data-lb="back" data-title="{{ b.title }}{% if b.sub and b.n != 3 %}, {{ b.sub }}{% endif %}" aria-label="Enlarge the back cover of {{ b.title }}"></button>
+        </div>
+        <p class="bs__pages">{{ b.pages }} pages &middot; Edited for today's readers<br>Readability {{ b.readabilityText }}/10 &middot; {{ b.readabilityLabel }}</p>
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+
+{# cover lightbox #}
+<dialog class="bk-lb" aria-label="Cover">
+  <div class="bk-lb__in">
+    <div class="bk-lb__cv" data-lb-cv></div>
+    <div class="bk-lb__bar">
+      <p class="bk-lb__cap" data-lb-cap aria-live="polite"></p>
+      <button type="button" class="bk-lb__btn" data-lb-flip>See the back</button>
+      <button type="button" class="bk-lb__btn bk-lb__btn--x" data-lb-close>Close</button>
+    </div>
+  </div>
+</dialog>
+
+{# 5. GO #}
+<section class="bk-go" aria-labelledby="bk-go-h">
+  <span class="bk-go__motif" aria-hidden="true"></span>
+  <div class="wrap bk-go__in">
+    <div class="bk-go__tx">
+      <h2 id="bk-go-h" class="bk-go__h">Where to buy?</h2>
+      <p class="bk-go__sub">It's hyper-local. First runs are appearing exclusively in Tairāwhiti, Aotearoa New&nbsp;Zealand.</p>
+    </div>
+    <svg class="bk-go__map" viewBox="0 0 630 567" aria-hidden="true" focusable="false">
+      <path class="bk-go__nz" d="M224.4 301.7L228.1 301.9L231.4 298.8L238.6 294.3L244.2 289.5L250.8 286.8L252.5 286.5L250.9 289.3L249.0 290.3L248.6 291.3L249.8 292.9L248.0 295.1L248.0 298.0L246.0 301.3L249.2 300.0L250.3 297.8L249.8 296.6L251.1 294.1L253.2 293.0L252.4 289.7L256.3 290.2L259.1 289.3L259.6 291.0L262.0 290.8L258.8 296.7L253.6 300.1L256.8 300.4L261.4 297.2L264.1 294.3L264.0 297.8L261.9 301.1L259.9 303.1L257.7 303.7L255.7 305.4L254.7 308.0L255.3 311.2L257.5 313.5L255.1 318.1L257.9 317.5L259.3 318.4L261.4 321.0L259.2 325.7L251.6 335.3L248.8 337.4L249.0 340.9L247.4 343.3L238.0 353.7L231.7 367.3L227.7 372.9L223.1 376.5L217.2 379.1L211.8 384.8L208.8 385.4L208.9 386.5L210.8 387.2L212.3 388.8L211.2 390.7L206.9 392.3L205.7 393.5L211.0 392.6L212.4 393.6L214.6 400.1L223.1 402.3L223.9 403.5L224.4 407.4L222.8 410.7L218.3 411.4L215.0 410.5L212.8 408.1L204.9 409.4L204.1 409.0L207.5 406.4L204.2 404.4L201.6 406.6L201.3 408.8L200.1 410.1L198.4 410.4L190.2 403.4L194.8 411.6L191.6 413.7L185.5 416.3L178.2 420.8L173.8 420.9L171.4 421.7L170.6 424.7L168.9 426.7L165.0 427.0L167.3 428.7L164.6 437.8L163.6 448.2L162.0 454.2L157.3 454.2L158.0 455.3L161.5 457.0L160.9 459.6L155.4 467.1L151.5 479.8L147.9 486.7L147.9 487.9L150.6 491.2L150.3 494.6L139.0 497.5L136.2 499.6L131.5 506.7L123.1 514.0L115.7 523.1L104.8 526.0L97.1 526.4L86.6 523.7L82.2 524.6L80.4 525.6L77.0 524.7L74.4 525.4L72.5 522.9L73.1 520.5L72.4 518.8L69.6 516.1L68.2 515.2L64.7 514.8L57.2 515.3L52.1 508.1L47.7 506.2L46.1 506.4L43.7 509.6L42.2 510.1L33.7 510.5L25.2 509.4L22.0 508.3L21.4 505.6L27.9 498.1L22.0 502.1L19.5 501.7L21.9 498.4L21.6 495.3L18.2 498.1L14.5 498.4L14.3 492.9L15.1 492.1L29.1 489.5L30.7 487.9L24.5 487.3L24.2 485.1L25.0 483.3L30.2 480.3L26.4 481.1L22.1 480.8L22.4 477.6L23.5 475.2L28.0 475.1L26.6 473.4L26.4 471.0L27.7 470.9L32.1 474.1L35.5 475.2L34.1 472.8L34.3 471.3L37.8 470.1L34.5 469.1L31.6 467.3L31.3 463.1L34.5 460.1L36.5 461.9L38.8 461.4L37.1 460.0L36.0 457.8L36.7 456.4L43.6 450.7L45.3 456.2L45.8 452.6L45.0 451.2L45.2 449.7L46.0 448.3L48.8 447.1L52.7 442.9L55.5 441.0L59.3 443.9L59.1 442.2L58.0 440.8L57.7 437.0L73.9 419.4L76.8 417.3L82.9 414.8L87.8 415.6L96.0 410.2L99.6 412.3L98.2 408.4L99.4 406.6L110.3 400.1L114.9 398.8L118.3 396.6L120.4 396.5L120.4 393.2L122.2 393.4L122.7 392.7L121.2 391.8L126.2 388.6L128.9 385.1L131.7 383.3L133.2 380.8L135.2 380.0L136.9 380.4L138.2 381.6L137.5 379.6L135.2 378.5L140.2 375.6L145.0 377.8L142.6 375.6L142.3 374.3L146.7 372.4L148.9 375.2L149.1 370.9L156.4 362.2L157.7 364.1L157.7 369.2L158.6 368.1L158.2 361.2L163.4 353.0L165.4 351.5L167.3 351.3L165.3 348.8L168.7 335.3L172.7 323.4L174.3 321.8L178.7 321.3L180.5 320.2L183.7 317.5L187.3 312.6L189.4 308.6L192.0 298.4L193.5 287.7L197.7 279.8L209.4 269.7L211.5 268.8L215.3 268.5L218.9 269.8L212.2 270.8L211.3 276.0L213.4 280.4L216.6 282.4L220.3 283.6L222.0 288.0L222.9 297.8ZM249.8 284.2L245.4 286.7L246.4 281.3L251.2 277.9L251.1 281.0ZM22.4 485.5L22.0 488.6L15.7 487.3L16.9 485.0L20.6 483.8ZM66.8 536.2L66.8 537.9L63.5 537.2L63.6 539.1L66.3 540.1L67.2 541.4L69.9 541.1L70.5 543.1L69.9 544.9L68.1 546.3L62.7 546.9L59.2 549.5L55.4 549.3L52.0 552.2L47.1 552.8L47.7 550.3L50.5 547.9L50.5 545.7L51.3 543.9L54.1 542.5L54.1 540.1L55.9 538.0L54.7 533.4L55.4 529.3L60.8 529.1ZM301.3 91.7L301.6 94.0L299.2 93.2L298.3 91.4L295.1 89.1L294.8 85.6L296.4 83.2L297.1 82.9L300.4 87.4ZM229.2 35.2L229.8 37.1L234.9 31.4L234.6 34.9L235.7 35.7L242.7 38.2L244.2 40.2L245.6 40.8L247.5 39.1L255.7 44.0L256.1 49.0L256.9 50.5L258.9 50.9L262.5 48.3L264.6 53.4L267.1 57.0L269.6 62.4L268.6 66.0L270.9 70.9L269.4 71.3L264.8 70.4L264.9 71.5L267.6 75.1L271.6 83.3L277.8 93.0L276.2 100.5L278.4 105.7L277.0 107.3L276.1 112.5L275.2 113.4L275.3 115.3L277.8 115.8L280.7 118.1L281.5 116.3L282.6 115.8L285.6 118.3L293.6 121.7L294.5 123.7L295.1 128.5L296.3 130.7L298.7 131.1L301.3 130.4L302.1 128.6L299.7 116.3L299.6 108.9L296.3 103.3L296.8 101.0L298.7 100.0L305.7 111.3L308.6 110.8L308.9 113.7L310.8 116.7L311.9 120.2L313.3 130.6L315.5 140.3L319.5 144.6L319.9 146.6L317.5 145.5L316.7 146.2L317.0 147.2L319.3 149.0L325.1 150.5L340.2 159.3L352.7 163.4L356.2 163.7L361.9 162.2L365.2 159.7L370.6 151.6L379.5 145.2L387.8 145.8L396.2 151.0L395.6 153.8L391.7 162.3L389.2 182.6L387.7 187.1L385.0 190.6L381.9 193.1L378.5 194.3L377.1 200.1L376.4 206.9L376.5 208.6L377.7 209.9L378.1 212.0L376.3 216.0L375.3 215.5L373.8 212.0L372.4 210.6L364.1 209.0L360.4 209.4L356.9 210.8L349.9 215.3L346.1 221.4L345.6 229.3L346.4 231.4L351.0 234.3L342.5 254.6L337.6 260.3L335.2 266.5L328.0 276.0L323.8 284.8L315.3 298.9L305.9 307.3L293.9 315.6L291.2 314.1L289.4 307.5L285.8 306.4L281.1 308.1L280.3 307.8L280.1 301.6L280.9 300.2L279.9 299.3L278.7 299.7L278.4 301.0L279.1 302.1L276.5 303.6L273.6 303.7L272.6 302.1L284.7 283.6L289.2 274.1L292.2 260.1L290.8 256.4L284.4 245.9L278.2 242.1L274.2 241.6L270.4 240.1L263.6 233.0L250.3 227.3L246.4 223.8L245.0 219.3L245.5 214.8L247.5 211.8L254.7 207.3L265.0 204.4L270.4 199.3L271.3 196.9L273.2 181.9L275.1 173.5L278.1 168.1L279.1 164.9L277.8 159.6L279.0 157.6L281.8 155.7L279.2 150.7L275.5 140.8L276.8 136.2L274.9 135.6L271.0 126.1L271.8 124.9L273.4 125.7L275.7 131.0L276.1 128.3L277.9 126.6L281.8 125.6L277.3 119.6L271.4 121.3L267.4 119.5L264.5 110.5L258.4 100.6L260.3 100.3L265.2 105.2L266.9 101.4L266.5 98.9L265.4 97.0L263.7 95.7L263.6 93.5L264.9 91.5L264.8 90.0L262.1 87.1L260.9 86.8L260.4 88.2L261.2 90.2L260.5 90.4L253.5 85.1L249.8 76.1L249.8 80.7L252.5 86.1L257.7 93.7L257.1 95.8L255.5 96.4L254.2 95.1L250.7 87.3L233.8 60.7L236.0 57.2L239.3 54.2L240.6 51.3L239.1 51.1L236.4 53.2L232.6 59.0L229.9 55.1L229.4 52.2L228.0 51.8L224.4 46.6L226.7 43.2L226.8 38.6L221.7 29.5L211.4 15.1L222.1 14.0L219.6 18.4L226.1 29.8L226.5 31.8Z"/>
+      <circle class="bk-go__ping" cx="379.8" cy="191.7" r="8"/>
+      <circle class="bk-go__dot" cx="379.8" cy="191.7" r="8"/>
+      <text class="bk-go__lbl" x="397.8" y="196.7">Tairāwhiti, Gisborne</text>
+    </svg>
+    <p class="bk-go__cta">
+      <a class="btn btn--go btn--cream" href="#modal-contact" data-modal-open><span class="btn__t roll" data-t="Say hello"><span>Say hello</span></span><span class="btn__ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+    </p>
+  </div>
+</section>

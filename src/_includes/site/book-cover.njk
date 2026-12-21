@@ -1,0 +1,3 @@
+{# One side of a Pockit Book cover, cropped from the finished wrap that /book-builder exports (back | spine | front).
+   b.cover is the wrap's path and b.wrapMm its width in mm (worked out in src/_data/books.js). side is "front" or "back". #}
+{% macro cover(b, side="front") %}<div class="bkc bkc--{{ side }}" style="--wrap:url({{ b.cover }});--wmm:{{ b.wrapMm }}"></div>{% endmacro %}
